@@ -11,4 +11,5 @@
     "directory": "dist/client",
     "binding": "ASSETS",
   },
+  "custom_domains": [{ "domain": "niway.dev" }, { "domain": "www.niway.dev" }],
 }
