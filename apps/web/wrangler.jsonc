@@ -11,5 +11,14 @@
     "directory": "dist/client",
     "binding": "ASSETS",
   },
-  "custom_domains": [{ "domain": "niway.dev" }, { "domain": "www.niway.dev" }],
+  "routes": [
+    {
+      "pattern": "niway.dev/*",
+      "zone_name": "niway.dev",
+    },
+    {
+      "pattern": "www.niway.dev/*",
+      "zone_name": "niway.dev",
+    },
+  ],
 }
