@@ -1,0 +1,162 @@
+---
+title: Welcome to Niway
+description: Software Factory - Building Digital Excellence
+---
+
+## Welcome to Niway
+
+Niway is a software factory specializing in modern web and mobile application development. This is the landing page repository showcasing our services and expertise.
+
+### About This Repository
+
+This monorepo contains:
+
+- **Landing Page** - A modern, responsive website showcasing Niway's services
+- **Web UI Package** - Shared UI components built with shadcn/ui
+- **Domain Package** - Shared types, schemas, and utilities
+- **Documentation** - Technical documentation and guides
+
+### Technology Stack
+
+Built with cutting-edge technologies:
+
+- **Frontend:** React 19 with TanStack Router (SSR)
+- **Build Tool:** Vite 7
+- **Styling:** Tailwind CSS v4
+- **Package Manager:** Bun
+- **Deployment:** Cloudflare (via Alchemy)
+- **UI Components:** shadcn/ui with Base UI
+- **Type Safety:** TypeScript 5 + Zod
+
+### Project Structure
+
+```
+niway-web/
+├── apps/
+│   ├── web/              # Main landing page application
+│   └── fumadocs/         # Documentation site (you are here)
+├── packages/
+│   ├── web-ui/           # Shared UI components
+│   ├── domain/           # Domain logic and types
+│   └── config/           # Shared configuration
+└── package.json          # Workspace configuration
+```
+
+### Getting Started
+
+#### Prerequisites
+
+- **Bun** v1.3.4 or higher
+- **Node.js** v22 or higher (for compatibility)
+
+#### Installation
+
+```bash
+# Clone the repository
+git clone git@github-personal:niway-dev/niway-web.git
+cd niway-web
+
+# Install dependencies
+bun install
+
+# Start development server
+bun dev:web
+```
+
+The landing page will be available at `http://localhost:3001`
+
+### Development Scripts
+
+```bash
+# Start web app development server
+bun dev:web
+
+# Start documentation site
+bun dev (includes fumadocs)
+
+# Build all packages
+bun build
+
+# Type checking
+bun check-types
+
+# Linting
+bun lint
+
+# Formatting
+bun format
+```
+
+### Services Offered
+
+Niway provides comprehensive software development services:
+
+1. **Web Development** - Modern, responsive web applications
+2. **Mobile Development** - Native and cross-platform mobile apps
+3. **Backend & APIs** - Scalable backend systems
+4. **Cloud Solutions** - Infrastructure and deployment
+5. **Team Augmentation** - Skilled developers for your team
+6. **Consulting & Strategy** - Technical architecture and planning
+
+### Architecture
+
+```mermaid
+graph TD
+    A[Web App] --> B[TanStack Router]
+    B --> C[React 19]
+    C --> D[shadcn/ui Components]
+
+    A --> E[Web UI Package]
+    A --> F[Domain Package]
+
+    E --> G[Tailwind CSS v4]
+    F --> H[Zod Schemas]
+
+    A --> I[Vite Build]
+    I --> J[Cloudflare Deployment]
+
+    style A fill:#3b82f6,stroke:#1e40af,stroke-width:2px,color:#fff
+    style C fill:#8b5cf6,stroke:#6d28d9,stroke-width:2px,color:#fff
+    style J fill:#10b981,stroke:#059669,stroke-width:2px,color:#fff
+```
+
+### Package Management
+
+This is a **Bun workspace** monorepo with:
+
+- Shared dependencies via workspace catalog
+- Local package linking with `workspace:*`
+- Fast installation and execution with Bun
+
+Key packages in catalog:
+
+- `zod` - Schema validation
+- `dotenv` - Environment variables
+- `elysia` - Future API development
+
+### Deployment
+
+The application is deployed to **Cloudflare** using **Alchemy**:
+
+```bash
+# Deploy to production
+bun run --filter web deploy
+
+# Preview deployment
+bun run --filter web build
+bun run --filter web serve
+```
+
+### Contributing
+
+This is a private repository for Niway's landing page. For questions or updates, contact the development team.
+
+### Contact
+
+- **Website:** [niway.com](https://niway.com)
+- **LinkedIn:** [linkedin.com/company/106864455](https://www.linkedin.com/company/106864455)
+- **Email:** contact@niway.com
+
+---
+
+Built with ❤️ by the Niway team
