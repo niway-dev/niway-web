@@ -36,7 +36,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.20.1",
     "@niway-web/config": "workspace:*",
-    "@niway-web/domain": "workspace:*",
+    "@niway-web/i18n": "workspace:*",
     "@niway-web/web-ui": "workspace:*",
     "@tanstack/react-query-devtools": "^5.91.1",
     "@tanstack/react-router-devtools": "^1.141.1",

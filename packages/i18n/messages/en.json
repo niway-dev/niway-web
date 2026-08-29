@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "services": "Services",
+    "process": "Process",
+    "contact": "Contact",
+    "cta": "Start a project"
+  },
+  "hero": {
+    "badge": "Software factory",
+    "titleLine1": "We steal fire.",
+    "titleLine2": "You launch products.",
+    "subtitle": "We design and build digital products — web, mobile, and the backend that holds them together. No fluff, no inflated promises: just a clear process and software that ships.",
+    "ctaPrimary": "Start a project",
+    "ctaSecondary": "See how we work",
+    "trustDirect": "Direct communication, no account managers",
+    "trustVisible": "Fixed-scope sprints, visible every week",
+    "trustOwnership": "You own the code, always"
+  },
+  "panel": {
+    "title": "Active projects",
+    "navOverview": "Overview",
+    "navProjects": "Projects",
+    "navTeam": "Team",
+    "navCalendar": "Calendar",
+    "navNotes": "Notes",
+    "tabAll": "All",
+    "tabDiscovery": "Discovery",
+    "tabDevelopment": "In dev",
+    "tabQa": "QA",
+    "tabShipped": "Shipped",
+    "statusDiscovery": "Discovery",
+    "statusDevelopment": "In development",
+    "statusQa": "QA",
+    "statusShipped": "Shipped"
+  },
+  "services": {
+    "badge": "Our services",
+    "title": "Full-stack product development",
+    "subtitle": "From first sketch to production — we cover the parts you'd rather not hire five vendors for.",
+    "webTitle": "Web Development",
+    "webDescription": "Modern, responsive web applications built with a stack chosen for your product, not for the trend of the month.",
+    "mobileTitle": "Mobile Development",
+    "mobileDescription": "Native and cross-platform apps that feel native — on iOS and Android.",
+    "backendTitle": "Backend & APIs",
+    "backendDescription": "Scalable backend systems and APIs that stay reliable as your product — and your traffic — grow.",
+    "cloudTitle": "Cloud Solutions",
+    "cloudDescription": "Infrastructure and deployment pipelines that keep your product fast, secure, and up.",
+    "teamTitle": "Team Augmentation",
+    "teamDescription": "Senior engineers who plug into your team and your workflow, not a black box.",
+    "consultingTitle": "Consulting & Strategy",
+    "consultingDescription": "Straight answers on stack choices, architecture, and where your roadmap has hidden risk."
+  },
+  "why": {
+    "badge": "Why Niway",
+    "title": "Built for teams who'd rather ship than wait",
+    "processTitle": "A process you can actually see",
+    "processDescription": "Agile without the buzzword: weekly demos, visible progress, and sprints you can check in on whenever you want.",
+    "processBullet1": "Weekly demos, not monthly status decks",
+    "processBullet2": "CI/CD from the first commit",
+    "processBullet3": "You talk directly to the people writing the code",
+    "durableTitle": "Software that outlives the project",
+    "durableDescription": "We pick tools that earn their place, not the trend of the month — so what we build keeps working long after launch.",
+    "durableBullet1": "Clean, documented, testable code",
+    "durableBullet2": "Architecture that scales with you",
+    "durableBullet3": "You own the repo, the domain, everything"
+  },
+  "cta": {
+    "title": "Have a project in mind?",
+    "subtitle": "Tell us what you're building. We'll tell you honestly whether we're the right fit — no sales pitch, no pressure.",
+    "primary": "Start a project",
+    "secondary": "Talk to us",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "location": "Location",
+    "locationValue": "Remote & worldwide"
+  },
+  "footer": {
+    "tagline": "We design and build digital products, from first sketch to production.",
+    "servicesHeading": "Services",
+    "companyHeading": "Company",
+    "connectHeading": "Connect",
+    "linkProcess": "How we work",
+    "linkContact": "Contact",
+    "copyright": "© {year} Niway. All rights reserved."
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "es": "Spanish"
+  }
+}

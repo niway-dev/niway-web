@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "services": "Servicios",
+    "process": "Proceso",
+    "contact": "Contacto",
+    "cta": "Empecemos"
+  },
+  "hero": {
+    "badge": "Software factory",
+    "titleLine1": "Robamos el fuego.",
+    "titleLine2": "Tú lanzas el producto.",
+    "subtitle": "Diseñamos y construimos productos digitales — web, mobile y el backend que los sostiene. Sin humo ni promesas infladas: solo un proceso claro y software que llega a producción.",
+    "ctaPrimary": "Empecemos",
+    "ctaSecondary": "Cómo trabajamos",
+    "trustDirect": "Comunicación directa, sin account managers de por medio",
+    "trustVisible": "Sprints de alcance fijo, con avance visible cada semana",
+    "trustOwnership": "El código es tuyo, siempre"
+  },
+  "panel": {
+    "title": "Proyectos activos",
+    "navOverview": "Resumen",
+    "navProjects": "Proyectos",
+    "navTeam": "Equipo",
+    "navCalendar": "Calendario",
+    "navNotes": "Notas",
+    "tabAll": "Todos",
+    "tabDiscovery": "Descubrimiento",
+    "tabDevelopment": "Desarrollo",
+    "tabQa": "QA",
+    "tabShipped": "Lanzados",
+    "statusDiscovery": "Descubrimiento",
+    "statusDevelopment": "En desarrollo",
+    "statusQa": "QA",
+    "statusShipped": "Lanzado"
+  },
+  "services": {
+    "badge": "Nuestros servicios",
+    "title": "Desarrollo de producto full-stack",
+    "subtitle": "Del primer boceto a producción — cubrimos lo que preferirías no repartir entre cinco proveedores distintos.",
+    "webTitle": "Desarrollo Web",
+    "webDescription": "Aplicaciones web modernas y responsive, con un stack elegido para tu producto, no para la moda del momento.",
+    "mobileTitle": "Desarrollo Mobile",
+    "mobileDescription": "Apps nativas y multiplataforma que se sienten nativas — en iOS y Android.",
+    "backendTitle": "Backend & APIs",
+    "backendDescription": "Sistemas backend y APIs escalables que se mantienen confiables a medida que crecen tu producto y tu tráfico.",
+    "cloudTitle": "Soluciones Cloud",
+    "cloudDescription": "Infraestructura y pipelines de despliegue que mantienen tu producto rápido, seguro y siempre disponible.",
+    "teamTitle": "Team Augmentation",
+    "teamDescription": "Ingenieros senior que se integran a tu equipo y a tu flujo de trabajo, no una caja negra.",
+    "consultingTitle": "Consultoría & Estrategia",
+    "consultingDescription": "Respuestas directas sobre elección de stack, arquitectura y dónde tu roadmap tiene riesgo oculto."
+  },
+  "why": {
+    "badge": "Por qué Niway",
+    "title": "Hecho para equipos que prefieren avanzar antes que esperar",
+    "processTitle": "Un proceso que realmente puedes ver",
+    "processDescription": "Ágil sin la palabra de moda: demos semanales, avance visible y sprints que puedes revisar cuando quieras.",
+    "processBullet1": "Demos semanales, no reportes mensuales",
+    "processBullet2": "CI/CD desde el primer commit",
+    "processBullet3": "Hablas directo con quienes escriben el código",
+    "durableTitle": "Software que sobrevive al proyecto",
+    "durableDescription": "Elegimos herramientas que se ganan su lugar, no la moda del momento — para que lo que construimos siga funcionando mucho después del lanzamiento.",
+    "durableBullet1": "Código limpio, documentado y testeable",
+    "durableBullet2": "Arquitectura que escala contigo",
+    "durableBullet3": "El repo, el dominio, todo es tuyo"
+  },
+  "cta": {
+    "title": "¿Tienes un proyecto en mente?",
+    "subtitle": "Cuéntanos qué estás construyendo. Te diremos con honestidad si somos el equipo indicado — sin discurso de venta, sin presión.",
+    "primary": "Empecemos",
+    "secondary": "Hablemos",
+    "email": "Correo",
+    "linkedin": "LinkedIn",
+    "location": "Ubicación",
+    "locationValue": "Remoto, en cualquier parte"
+  },
+  "footer": {
+    "tagline": "Diseñamos y construimos productos digitales, del primer boceto a producción.",
+    "servicesHeading": "Servicios",
+    "companyHeading": "Empresa",
+    "connectHeading": "Conecta",
+    "linkProcess": "Cómo trabajamos",
+    "linkContact": "Contacto",
+    "copyright": "© {year} Niway. Todos los derechos reservados."
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "Inglés",
+    "es": "Español"
+  }
+}
