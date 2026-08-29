@@ -28,12 +28,21 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Niway — Software Factory",
+        title: "Niway — Product Studio | Web, Mobile & Backend",
       },
       {
         name: "description",
         content:
-          "Niway designs and builds digital products: web, mobile, and the backend behind them. Clear process, direct communication, from idea to launch.",
+          "Senior product studio in Lima. We build web apps, mobile apps, and the backend behind them. TypeScript end to end, edge-first. You talk to the people writing the code.",
+      },
+      {
+        property: "og:title",
+        content: "We steal fire. You launch the product.",
+      },
+      {
+        property: "og:description",
+        content:
+          "Niway is a small, senior product studio. Web, mobile, backend, and infrastructure — no layers in between, no inflated promises.",
       },
     ],
     links: [
