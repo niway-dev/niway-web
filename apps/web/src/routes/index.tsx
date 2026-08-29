@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const CONTACT_EMAIL = "contact.niway@gmail.com";
+const CONTACT_EMAIL = "contact@niway.dev";
 
 const SERVICES = [
   {
