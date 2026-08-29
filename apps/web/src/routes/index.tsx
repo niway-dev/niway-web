@@ -25,6 +25,8 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const CONTACT_EMAIL = "contact.niway@gmail.com";
+
 const SERVICES = [
   {
     titleKey: "webTitle",
@@ -381,7 +383,7 @@ function HomePage() {
                 <Button
                   size="lg"
                   className="text-base"
-                  render={<a href="mailto:contact@niway.dev" />}
+                  render={<a href={`mailto:${CONTACT_EMAIL}`} />}
                 >
                   {tCta("primary")} <ArrowRight className="ml-1 h-4 w-4" />
                 </Button>
@@ -404,7 +406,7 @@ function HomePage() {
               <div className="grid grid-cols-1 gap-6 pt-8 text-left md:grid-cols-3">
                 <div className="space-y-2">
                   <div className="font-semibold">{tCta("email")}</div>
-                  <div className="text-sm text-muted-foreground">contact@niway.dev</div>
+                  <div className="text-sm text-muted-foreground">{CONTACT_EMAIL}</div>
                 </div>
                 <div className="space-y-2">
                   <div className="font-semibold">{tCta("linkedin")}</div>
