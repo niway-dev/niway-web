@@ -13,7 +13,6 @@ This monorepo contains:
 
 - **Landing Page** - A modern, responsive website showcasing Niway's services
 - **Web UI Package** - Shared UI components built with shadcn/ui
-- **Domain Package** - Shared types, schemas, and utilities
 - **Documentation** - Technical documentation and guides
 
 ### Technology Stack
@@ -37,7 +36,6 @@ niway-web/
 │   └── fumadocs/         # Documentation site (you are here)
 ├── packages/
 │   ├── web-ui/           # Shared UI components
-│   ├── domain/           # Domain logic and types
 │   └── config/           # Shared configuration
 └── package.json          # Workspace configuration
 ```
@@ -107,10 +105,7 @@ graph TD
     C --> D[shadcn/ui Components]
 
     A --> E[Web UI Package]
-    A --> F[Domain Package]
-
     E --> G[Tailwind CSS v4]
-    F --> H[Zod Schemas]
 
     A --> I[Vite Build]
     I --> J[Cloudflare Deployment]
@@ -153,9 +148,9 @@ This is a private repository for Niway's landing page. For questions or updates,
 
 ### Contact
 
-- **Website:** [niway.com](https://niway.com)
+- **Website:** [niway.dev](https://niway.dev)
 - **LinkedIn:** [linkedin.com/company/106864455](https://www.linkedin.com/company/106864455)
-- **Email:** contact@niway.com
+- **Email:** contact@niway.dev
 
 ---
 

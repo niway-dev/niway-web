@@ -5,8 +5,11 @@ import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanst
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { useEffect, useState } from "react";
 
+import { I18nProvider, messages } from "@niway-web/i18n";
+import { persistLocaleWeb } from "@niway-web/i18n/web";
 import { Toaster } from "@niway-web/web-ui";
 
+import { getInitialLocale } from "../i18n.server";
 import appCss from "../index.css?url";
 
 export interface RouterAppContext {
@@ -14,6 +17,7 @@ export interface RouterAppContext {
 }
 
 export const Route = createRootRouteWithContext<RouterAppContext>()({
+  loader: async () => ({ locale: await getInitialLocale() }),
   head: () => ({
     meta: [
       {
@@ -24,15 +28,42 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Niway - Software Factory | Building Digital Excellence",
+        title: "Niway — Product Studio | Web, Mobile & Backend",
       },
       {
         name: "description",
         content:
-          "Transform your ideas into powerful software solutions. We deliver cutting-edge development services that drive innovation and business growth.",
+          "Senior product studio in Lima. We build web apps, mobile apps, and the backend behind them. TypeScript end to end, edge-first. You talk to the people writing the code.",
+      },
+      {
+        property: "og:title",
+        content: "We steal fire. You launch the product.",
+      },
+      {
+        property: "og:description",
+        content:
+          "Niway is a small, senior product studio. Web, mobile, backend, and infrastructure — no layers in between, no inflated promises.",
       },
     ],
     links: [
+      {
+        rel: "icon",
+        href: "/favicon.svg",
+        type: "image/svg+xml",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -46,14 +77,15 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 // Critical inline styles to prevent flash of unstyled content
 const criticalStyles = `
   html, body {
-    background-color: oklch(14.5% 0 0);
-    color: oklch(98.5% 0 0);
+    background-color: #fafafa;
+    color: #0f1115;
     margin: 0;
     padding: 0;
   }
 `;
 
 function RootDocument() {
+  const { locale } = Route.useLoaderData();
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -61,22 +93,30 @@ function RootDocument() {
   }, []);
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: criticalStyles }} />
         <HeadContent />
       </head>
       <body suppressHydrationWarning>
         {!isReady && (
-          <div className="fixed inset-0 z-9999 flex items-center justify-center bg-neutral-950">
-            <h1 className="text-2xl font-semibold tracking-tight">Niway</h1>
+          <div className="fixed inset-0 z-9999 flex items-center justify-center bg-background">
+            <h1 className="font-heading text-2xl font-semibold tracking-tight text-brand-pink">
+              Niway
+            </h1>
           </div>
         )}
 
-        <div className="min-h-svh">
-          <Outlet />
-        </div>
-        <Toaster richColors />
+        <I18nProvider
+          initialLocale={locale}
+          messagesByLocale={messages}
+          onLocaleChange={persistLocaleWeb}
+        >
+          <div className="min-h-svh">
+            <Outlet />
+          </div>
+          <Toaster richColors />
+        </I18nProvider>
         <TanStackRouterDevtools position="bottom-left" />
         <ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
         <Scripts />

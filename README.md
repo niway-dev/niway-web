@@ -112,6 +112,25 @@ cd apps/web && bun run deploy
 cd apps/web && bun run destroy
 ```
 
+### Contact form / leads (one-time setup)
+
+The landing's contact form writes to a Cloudflare D1 database and notifies
+`contact@niway.dev` via Resend. `apps/web/wrangler.jsonc` ships with a
+placeholder `database_id` — provision the real database once:
+
+```bash
+cd apps/web
+wrangler d1 create niway-web-leads      # copy the printed database_id into wrangler.jsonc
+bun run cf-typegen                       # regenerate worker-configuration.d.ts with the new binding
+bun run db:generate                      # generate the SQL migration from src/db/schema.ts
+bun run db:migrate:remote                # apply it to the real D1 database
+wrangler secret put RESEND_API_KEY       # paste a Resend API key when prompted
+```
+
+For local dev, also run `bun run db:migrate:local` once so `wrangler dev`
+has a matching local D1 instance. See `docs/contact-form-plan.md` for the
+reasoning behind D1 + Drizzle + Resend over other options.
+
 ## 📚 Documentation
 
 Comprehensive documentation is available in the `apps/fumadocs` directory:
