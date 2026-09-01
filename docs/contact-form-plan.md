@@ -1,10 +1,22 @@
 # Contact form — options and recommendation
 
-Status: **built** — option 3 (Cloudflare D1 + Drizzle + Resend). The code is
-in `apps/web/src/db/`, `apps/web/src/lead.server.ts`, and
-`apps/web/src/components/contact-form.tsx`; the D1 database and Resend key
+Status: **built** — option 3 (Drizzle + Resend), on **Neon Postgres**. The code
+is in `apps/web/src/db/`, `apps/web/src/lead.server.ts`, and
+`apps/web/src/components/contact-form.tsx`; the Neon database and Resend key
 still need one-time provisioning — see the README's "Contact form / leads"
-section. This doc keeps the reasoning for picking D1 over the alternatives.
+section. This doc keeps the reasoning for picking a real database over the
+alternatives.
+
+## Amendment — store moved from D1 to Neon
+
+Option 3 originally used Cloudflare D1 (SQLite). Its strongest argument was
+that D1 matched the stack the landing copy advertised. The copy-deck-v1
+rewrite dropped that claim: the landing now advertises **PostgreSQL**
+(`packages/i18n/messages/en.json` → `rowBackendTools`), so storing leads in
+SQLite contradicted the pitch instead of dogfooding it. Neon is also the same
+Postgres we already run on rakoi, which means one database engine and one set
+of Drizzle idioms across both projects. Nothing was migrated — the D1 database
+was never actually provisioned.
 
 ## What this actually is
 
