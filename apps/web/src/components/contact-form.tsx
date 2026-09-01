@@ -83,7 +83,13 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="name">{t("nameLabel")}</Label>
-          <Input id="name" name="name" required maxLength={200} />
+          <Input
+            id="name"
+            name="name"
+            required
+            maxLength={200}
+            placeholder={t("namePlaceholder")}
+          />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="email">{t("emailLabel")}</Label>
@@ -98,8 +104,11 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="company">{t("companyLabel")}</Label>
-        <Input id="company" name="company" maxLength={200} />
+        <Label htmlFor="company">
+          {t("companyLabel")}{" "}
+          <span className="font-normal text-muted-foreground">({t("companyNote")})</span>
+        </Label>
+        <Input id="company" name="company" maxLength={200} placeholder={t("companyPlaceholder")} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -165,6 +174,7 @@ export function ContactForm() {
       <div className="space-y-1.5">
         <Label htmlFor="budget">{t("budgetLabel")}</Label>
         <Input id="budget" name="budget" maxLength={200} placeholder={t("budgetPlaceholder")} />
+        <p className="text-xs text-muted-foreground">{t("budgetNote")}</p>
       </div>
 
       {status === "error" && <p className="text-sm text-destructive">{t("error")}</p>}

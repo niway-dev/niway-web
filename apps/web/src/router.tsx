@@ -1,7 +1,49 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRouter as createTanStackRouter } from "@tanstack/react-router";
+import { createRouter as createTanStackRouter, Link } from "@tanstack/react-router";
+
+import { useTranslations } from "@niway-web/i18n";
+import { Button } from "@niway-web/web-ui";
 
 import { routeTree } from "./routeTree.gen";
+
+function PendingPage() {
+  const t = useTranslations("system");
+  return (
+    <div className="flex min-h-screen items-center justify-center">
+      <div className="animate-pulse text-lg">{t("loading")}</div>
+    </div>
+  );
+}
+
+function NotFoundPage() {
+  const t = useTranslations("system");
+  return (
+    <div className="flex min-h-screen items-center justify-center px-4">
+      <div className="max-w-md space-y-4 text-center">
+        <h1 className="font-heading text-3xl font-bold">{t("notFoundTitle")}</h1>
+        <p className="text-muted-foreground">{t("notFoundText")}</p>
+        <Link to="/" className="inline-block text-sm font-medium text-primary hover:underline">
+          {t("notFoundCta")} →
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function ServerErrorPage({ reset }: { reset: () => void }) {
+  const t = useTranslations("system");
+  return (
+    <div className="flex min-h-screen items-center justify-center px-4">
+      <div className="max-w-md space-y-4 text-center">
+        <h1 className="font-heading text-3xl font-bold">{t("serverErrorTitle")}</h1>
+        <p className="text-muted-foreground">{t("serverErrorText")}</p>
+        <Button variant="outline" onClick={reset}>
+          {t("serverErrorCta")}
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -18,19 +60,9 @@ export const getRouter = () => {
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
     context: { queryClient },
-    defaultPendingComponent: () => (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-pulse text-lg">Loading...</div>
-      </div>
-    ),
-    defaultNotFoundComponent: () => (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center space-y-4">
-          <h1 className="text-4xl font-bold">404</h1>
-          <p className="text-muted-foreground">Page not found</p>
-        </div>
-      </div>
-    ),
+    defaultPendingComponent: PendingPage,
+    defaultNotFoundComponent: NotFoundPage,
+    defaultErrorComponent: ServerErrorPage,
     Wrap: ({ children }) => (
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     ),
