@@ -113,12 +113,30 @@ bun run deploy:dry-run  # build + validate the deploy without publishing
 bun run deploy          # build + publish to production
 ```
 
-CI deploys the same way: `.github/workflows/deploy-production.yml` runs on
-every push to the `production` branch (or manually via workflow dispatch) and
-publishes with `cloudflare/wrangler-action`. It needs four secrets on the repo's
-`production` environment: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to
-authenticate, plus `DATABASE_URL` and `RESEND_API_KEY`, which are pushed to the
-Worker as secrets on each deploy.
+### Releasing to production
+
+**`main` is the current state of the code; production is a tag.** Promotion is
+cutting a tag, not merging a branch.
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please):
+
+1. Merge conventional-commit PRs (`feat:`, `fix:`, …) into `main`.
+2. `release-please.yml` keeps a rolling **release PR** open, accumulating the
+   changelog and recomputing the next version on every merge.
+3. **Merging that release PR is the act of releasing.** It bumps the version,
+   writes `CHANGELOG.md` and pushes a `vX.Y.Z` tag.
+4. That tag triggers `release-web.yml`, which checks out the tagged commit and
+   publishes the Worker with `cloudflare/wrangler-action`.
+
+To roll back, re-run `release-web.yml`'s run for the older tag from the Actions
+UI — it re-checks out that tag. (`workflow_dispatch` is an escape hatch: it
+checks out whatever ref you pick, so it can ship unreleased commits.)
+
+The `production` environment needs `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` to authenticate, plus `RELEASE_PLEASE_TOKEN` — a
+fine-grained PAT with `Contents: read/write` and `Pull requests: read/write`. The
+PAT is not optional: a tag pushed by the default `GITHUB_TOKEN` does **not**
+trigger tag workflows, so the release would cut but nothing would deploy.
 
 ### Contact form / leads (one-time setup)
 
@@ -133,10 +151,17 @@ bun run db:migrate        # apply it to the Neon database
 ```
 
 `apps/web/.env` is gitignored and read by both wrangler and drizzle-kit, so the
-same file covers local dev and migrations. For production, add `DATABASE_URL`
-and `RESEND_API_KEY` to the repo's `production` environment secrets — the
-deploy workflow pushes them to the Worker. See `docs/contact-form-plan.md` for
-the reasoning behind Postgres + Drizzle + Resend over the alternatives.
+same file covers local dev and migrations.
+
+The form is currently **off** behind the `contactForm` flag in
+`apps/web/src/features.ts` — the section renders a plain email CTA instead, and
+`submitLead` refuses to write. To turn it on: apply the migration above, set the
+Worker secrets (`wrangler secret put DATABASE_URL` and `RESEND_API_KEY`, or add
+them to the `production` environment and have `release-web.yml` push them), then
+flip the flag to `true` and release.
+
+See `docs/contact-form-plan.md` for the reasoning behind Postgres + Drizzle +
+Resend over the alternatives.
 
 ## 📚 Documentation
 

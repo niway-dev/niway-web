@@ -1,18 +1,27 @@
-name: Deploy to Production
+name: Release Web 🚀
+
+# Deploys apps/web. Trigger: the tag cut by release-please.yml.
+# The tag ref is what gets checked out, so the deploy is exactly the released commit.
+#
+# Re-deploy / rollback: re-run THIS workflow's run for the wanted tag from the
+# Actions UI — that re-checks out the tag. `workflow_dispatch` is different: it
+# checks out whatever ref you pick, defaulting to the default branch, so it can
+# ship unreleased commits. Escape hatch only.
 
 on:
   push:
-    branches:
-      - production
+    tags: ["v*.*.*"]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-production
-  cancel-in-progress: false
+  group: ${{ github.workflow }}
+  # Stateless deploy: newest wins. Switch to `false` if this ever runs migrations —
+  # cancelling between deploy and migrate leaves a schema half-applied.
+  cancel-in-progress: true
 
 jobs:
-  deploy-production:
-    name: Deploy to production
+  release-web:
+    name: Deploy web to production
     runs-on: ubuntu-latest
     environment: production
 
@@ -43,9 +52,3 @@ jobs:
           workingDirectory: apps/web
           wranglerVersion: "4.58.0"
           command: deploy
-          secrets: |
-            DATABASE_URL
-            RESEND_API_KEY
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
