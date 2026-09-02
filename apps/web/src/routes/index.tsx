@@ -41,6 +41,7 @@ import {
 
 import { ArchitectureDiagram } from "../components/architecture-diagram";
 import { ContactForm } from "../components/contact-form";
+import { features } from "../features";
 import { HeroProcessCompact, HeroProcessFull } from "../components/hero-process";
 import { LanguageSwitcher } from "../components/language-switcher";
 import { NiwayLogo } from "../components/logo";
@@ -692,8 +693,32 @@ function HomePage() {
             <Card className="border-2 bg-card/90 backdrop-blur">
               <CardContent className="space-y-1 p-6">
                 <h3 className="font-heading text-xl font-semibold">{tContactForm("title")}</h3>
-                <p className="pb-3 text-sm text-muted-foreground">{tContactForm("subtitle")}</p>
-                <ContactForm />
+                {features.contactForm ? (
+                  <>
+                    <p className="pb-3 text-sm text-muted-foreground">{tContactForm("subtitle")}</p>
+                    <ContactForm />
+                  </>
+                ) : (
+                  <div className="space-y-5 pt-2">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {tContactForm("emailFallbackText")}
+                    </p>
+                    <Button
+                      size="lg"
+                      className="w-full text-base"
+                      render={
+                        <a
+                          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                            tContactForm("emailFallbackSubject"),
+                          )}`}
+                        />
+                      }
+                    >
+                      {tContactForm("emailFallbackCta")}
+                    </Button>
+                    <p className="text-center text-sm text-muted-foreground">{CONTACT_EMAIL}</p>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
