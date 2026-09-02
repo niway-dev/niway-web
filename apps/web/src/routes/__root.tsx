@@ -33,16 +33,53 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       {
         name: "description",
         content:
-          "Senior product studio in Lima. We build web apps, mobile apps, and the backend behind them. TypeScript end to end, edge-first. You talk to the people writing the code.",
+          "Niway is a senior product studio building web, mobile, desktop, backend, and infrastructure for teams that want to ship.",
       },
       {
         property: "og:title",
-        content: "We steal fire. You launch the product.",
+        content: "We steal the fire. You ship the product.",
       },
       {
         property: "og:description",
         content:
-          "Niway is a small, senior product studio. Web, mobile, backend, and infrastructure — no layers in between, no inflated promises.",
+          "A small senior product studio building digital products across web, mobile, desktop, backend, and infrastructure.",
+      },
+      {
+        property: "og:image",
+        content: "https://niway.dev/og-image.png",
+      },
+      {
+        property: "og:image:width",
+        content: "1200",
+      },
+      {
+        property: "og:image:height",
+        content: "630",
+      },
+      {
+        property: "og:image:alt",
+        content: "Niway — We steal the fire. You ship the product.",
+      },
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:title",
+        content: "We steal the fire. You ship the product.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "A small senior product studio building digital products across web, mobile, desktop, backend, and infrastructure.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://niway.dev/og-image.png",
+      },
+      {
+        name: "theme-color",
+        content: "#fafafa",
       },
     ],
     links: [
@@ -50,6 +87,36 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         rel: "icon",
         href: "/favicon.svg",
         type: "image/svg+xml",
+      },
+      {
+        rel: "icon",
+        href: "/favicon.ico",
+        sizes: "any",
+      },
+      {
+        rel: "icon",
+        href: "/favicon-32x32.png",
+        type: "image/png",
+        sizes: "32x32",
+      },
+      {
+        rel: "icon",
+        href: "/favicon-16x16.png",
+        type: "image/png",
+        sizes: "16x16",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "/apple-touch-icon.png",
+      },
+      {
+        rel: "mask-icon",
+        href: "/safari-pinned-tab.svg",
+        color: "#FF0074",
+      },
+      {
+        rel: "manifest",
+        href: "/site.webmanifest",
       },
       {
         rel: "preconnect",

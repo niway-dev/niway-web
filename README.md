@@ -99,37 +99,44 @@ hiring-tool/
 
 ## 🚢 Deployment
 
-### Alchemy (Cloudflare Workers)
+### Cloudflare Workers (Wrangler)
 
-```bash
-# Development
-cd apps/web && bun run dev
-
-# Deploy
-cd apps/web && bun run deploy
-
-# Destroy
-cd apps/web && bun run destroy
-```
-
-### Contact form / leads (one-time setup)
-
-The landing's contact form writes to a Cloudflare D1 database and notifies
-`contact@niway.dev` via Resend. `apps/web/wrangler.jsonc` ships with a
-placeholder `database_id` — provision the real database once:
+`apps/web` deploys as a single Worker, configured in `apps/web/wrangler.jsonc`
+and served on `niway.dev` / `www.niway.dev`.
 
 ```bash
 cd apps/web
-wrangler d1 create niway-web-leads      # copy the printed database_id into wrangler.jsonc
-bun run cf-typegen                       # regenerate worker-configuration.d.ts with the new binding
-bun run db:generate                      # generate the SQL migration from src/db/schema.ts
-bun run db:migrate:remote                # apply it to the real D1 database
-wrangler secret put RESEND_API_KEY       # paste a Resend API key when prompted
+
+bun run dev             # local dev (Vite)
+bun run wrangler:dev    # local dev against the Workers runtime
+bun run deploy:dry-run  # build + validate the deploy without publishing
+bun run deploy          # build + publish to production
 ```
 
-For local dev, also run `bun run db:migrate:local` once so `wrangler dev`
-has a matching local D1 instance. See `docs/contact-form-plan.md` for the
-reasoning behind D1 + Drizzle + Resend over other options.
+CI deploys the same way: `.github/workflows/deploy-production.yml` runs on
+every push to the `production` branch (or manually via workflow dispatch) and
+publishes with `cloudflare/wrangler-action`. It needs four secrets on the repo's
+`production` environment: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to
+authenticate, plus `DATABASE_URL` and `RESEND_API_KEY`, which are pushed to the
+Worker as secrets on each deploy.
+
+### Contact form / leads (one-time setup)
+
+The landing's contact form stores submissions in a Neon Postgres database and
+notifies `contact@niway.dev` via Resend. Provision it once:
+
+```bash
+cd apps/web
+cp .env.example .env      # then fill in DATABASE_URL (Neon) and RESEND_API_KEY
+bun run db:generate       # generate the SQL migration from src/db/schema.ts
+bun run db:migrate        # apply it to the Neon database
+```
+
+`apps/web/.env` is gitignored and read by both wrangler and drizzle-kit, so the
+same file covers local dev and migrations. For production, add `DATABASE_URL`
+and `RESEND_API_KEY` to the repo's `production` environment secrets — the
+deploy workflow pushes them to the Worker. See `docs/contact-form-plan.md` for
+the reasoning behind Postgres + Drizzle + Resend over the alternatives.
 
 ## 📚 Documentation
 

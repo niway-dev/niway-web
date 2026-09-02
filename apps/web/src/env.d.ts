@@ -1,9 +1,11 @@
-// Project-specific bindings, merged into the generated `Cloudflare.Env` /
-// `Env` interfaces from worker-configuration.d.ts (see the comment at the
-// bottom of that file — this is the documented extension point).
+// Secrets, merged into the generated `Cloudflare.Env` / `Env` interfaces from
+// worker-configuration.d.ts (see the comment at the bottom of that file — this
+// is the documented extension point). Bindings declared in wrangler.jsonc are
+// already typed there by `bun run cf-typegen`; secrets are not, since they only
+// exist at runtime (`wrangler secret put` in prod, `.dev.vars` locally).
 declare namespace Cloudflare {
   interface Env {
-    DB: D1Database;
+    DATABASE_URL: string;
     RESEND_API_KEY: string;
   }
 }

@@ -11,15 +11,8 @@
     "directory": "dist/client",
     "binding": "ASSETS",
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "niway-web-leads",
-      // Placeholder — replace after running `wrangler d1 create niway-web-leads`
-      // (see README's "Contact form / leads" section) and re-run `bun run cf-typegen`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
-    },
-  ],
+  // Secrets (not declared here — set with `wrangler secret put`, or via
+  // apps/web/.env for local dev): DATABASE_URL, RESEND_API_KEY.
   "routes": [
     {
       "pattern": "niway.dev/*",

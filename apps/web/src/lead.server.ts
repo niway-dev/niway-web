@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { getDb } from "./db/client";
 import { leads } from "./db/schema";
+import { features } from "./features";
 
 const CONTACT_EMAIL = "contact@niway.dev";
 
@@ -28,6 +29,13 @@ export type SubmitLeadInput = z.infer<typeof submitLeadSchema>;
 export const submitLead = createServerFn({ method: "POST" })
   .inputValidator(submitLeadSchema)
   .handler(async ({ data }) => {
+    // The form is only hidden in the UI when the flag is off — the server
+    // function stays reachable, so refuse here too rather than writing to a
+    // table that may not exist yet.
+    if (!features.contactForm) {
+      throw new Error("The contact form is currently disabled");
+    }
+
     const db = getDb();
     const [lead] = await db.insert(leads).values(data).returning();
 

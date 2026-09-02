@@ -1,10 +1,10 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
+import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 /**
  * Contact-form submissions from the landing page ("Cuéntanos tu proyecto").
- * Lives in Cloudflare D1 — see docs/contact-form-plan.md for why.
+ * Lives in Neon (Postgres) — same database provider as the rest of our stack.
  */
-export const leads = sqliteTable("leads", {
+export const leads = pgTable("leads", {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
@@ -16,9 +16,7 @@ export const leads = sqliteTable("leads", {
   timeline: text("timeline").notNull(),
   budget: text("budget"),
   locale: text("locale").notNull(),
-  createdAt: integer("created_at", { mode: "timestamp" })
-    .notNull()
-    .$defaultFn(() => new Date()),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 export type Lead = typeof leads.$inferSelect;
