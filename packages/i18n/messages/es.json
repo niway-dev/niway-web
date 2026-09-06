@@ -34,6 +34,17 @@
     "buildStep": "CONSTRUIR",
     "shipStep": "ENVIAR"
   },
+  "architectureGallery": {
+    "label": "Ejemplos de arquitectura",
+    "windowLabel": "arquitectura / sistemas reales",
+    "caption": "La arquitectura es un entregable, no una diapositiva.",
+    "expand": "Ver en grande",
+    "minimize": "Minimizar",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "resetView": "Reiniciar vista",
+    "interactionHint": "Rueda para zoom · arrastra para mover"
+  },
   "whatWeDo": {
     "eyebrow": "Qué hacemos",
     "title": "Un equipo. Distintas superficies.",
