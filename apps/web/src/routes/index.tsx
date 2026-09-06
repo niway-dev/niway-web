@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { useTranslations } from "@niway-web/i18n";
 import {
   Accordion,
@@ -40,9 +41,9 @@ import {
 } from "lucide-react";
 
 import { ArchitectureDiagram } from "../components/architecture-diagram";
+import { ArchitectureGallery } from "../components/architecture-gallery";
 import { ContactForm } from "../components/contact-form";
 import { features } from "../features";
-import { HeroProcessCompact, HeroProcessFull } from "../components/hero-process";
 import { LanguageSwitcher } from "../components/language-switcher";
 import { NiwayLogo } from "../components/logo";
 
@@ -158,6 +159,7 @@ function SectionHeader({
 }
 
 function HomePage() {
+  const [isArchitectureExpanded, setIsArchitectureExpanded] = useState(false);
   const tNav = useTranslations("nav");
   const tHero = useTranslations("hero");
   const tWhatWeDo = useTranslations("whatWeDo");
@@ -231,8 +233,12 @@ function HomePage() {
       <div className="relative overflow-hidden">
         <BackgroundBlobs />
         <div className="container mx-auto px-4 py-20 md:py-28">
-          <div className="grid gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-8 xl:gap-16">
-            <div className="space-y-7">
+          <div
+            className={`grid gap-12 lg:items-center lg:gap-10 xl:gap-16 ${isArchitectureExpanded ? "grid-cols-1" : "lg:grid-cols-[1.05fr_0.95fr]"}`}
+          >
+            <div
+              className={`space-y-7 ${isArchitectureExpanded ? "hidden" : "animate-in fade-in-0 slide-in-from-left-3 duration-500 motion-reduce:animate-none"}`}
+            >
               <Badge
                 variant="outline"
                 className="border-brand-pink/30 px-4 py-1 text-sm text-brand-pink"
@@ -268,13 +274,12 @@ function HomePage() {
                   {tHero("ctaSecondary")}
                 </Button>
               </div>
-
-              {/* Mobile/tablet: simplified vertical sketch → shape → build → ship */}
-              <HeroProcessCompact />
             </div>
 
-            {/* Desktop: the full idea → shape → build → ship sketch, open and editorial — not a card */}
-            <HeroProcessFull />
+            <ArchitectureGallery
+              expanded={isArchitectureExpanded}
+              onExpandedChange={setIsArchitectureExpanded}
+            />
           </div>
         </div>
       </div>
