@@ -34,6 +34,17 @@
     "buildStep": "BUILD",
     "shipStep": "SHIP"
   },
+  "architectureGallery": {
+    "label": "Architecture examples",
+    "windowLabel": "architecture / real systems",
+    "caption": "Architecture is a deliverable, not a slide.",
+    "expand": "View larger",
+    "minimize": "Minimize",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view",
+    "interactionHint": "Scroll to zoom · drag to pan"
+  },
   "whatWeDo": {
     "eyebrow": "What we do",
     "title": "One team. Different surfaces.",
