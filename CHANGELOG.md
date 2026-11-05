@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/niway-dev/niway-web/compare/v1.1.0...v1.2.0) (2026-11-05)
+
+
+### Features
+
+* **web:** show NIWAY's own products in the lab and link cs19.dev ([afc47c5](https://github.com/niway-dev/niway-web/commit/afc47c547a2c4765980ce425358c9f7f9cf6a600))
+* **web:** show NIWAY's own products in the lab and link cs19.dev ([32df7ad](https://github.com/niway-dev/niway-web/commit/32df7ad3cb44c36f7595980914673fc6bc5f95c2))
+
 ## [1.1.0](https://github.com/niway-dev/niway-web/compare/v1.0.1...v1.1.0) (2026-09-06)
 
 
