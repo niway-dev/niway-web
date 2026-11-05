@@ -101,10 +101,10 @@ const WHY_CARDS = [
 
 // Rikuchiy has no public URL yet — rendered as a plain card, not a link.
 const LAB_PRODUCTS = [
+  { key: "wachiman", href: "https://github.com/niway-dev/wachiman" },
   { key: "laqi", href: "https://www.npmjs.com/package/laqi" },
-  { key: "tapuy", href: "https://tapuy.dev" },
-  { key: "rakoi", href: "https://rakoi.app" },
-  { key: "rikuchiy", href: undefined },
+  { key: "kaipu", href: "https://kaipu.app" },
+  { key: "yui", href: "https://askyui.app" },
 ] as const;
 
 const FOUNDER_STACK = [
@@ -567,15 +567,26 @@ function HomePage() {
                   <h3 className="text-2xl font-semibold">{tAbout("founderName")}</h3>
                   <p className="text-sm text-brand-pink">{tAbout("founderRole")}</p>
                 </div>
-                <a
-                  href="https://github.com/csdev19"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
-                >
-                  <Github className="h-4 w-4" />
-                  {tAbout("founderLink")}
-                </a>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href="https://cs19.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                    {tAbout("founderSiteLink")}
+                  </a>
+                  <a
+                    href="https://github.com/csdev19"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    <Github className="h-4 w-4" />
+                    {tAbout("founderLink")}
+                  </a>
+                </div>
               </div>
               <p className="leading-relaxed text-muted-foreground">{tAbout("founderBio")}</p>
               <div className="flex flex-wrap gap-2 pt-1">
