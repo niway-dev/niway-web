@@ -2,13 +2,14 @@ import { useTranslations } from "@niway-web/i18n";
 import { buttonVariants, cn } from "@niway-web/web-ui";
 
 import { ArrowDownIcon } from "./icons";
+import { Stage } from "./stage/stage";
 
 export function HomeHero() {
   const t = useTranslations("hero");
 
   return (
     <section className="px-[clamp(16px,3vw,32px)] pt-5">
-      <div className="sheet mx-auto max-w-[1240px] px-[clamp(20px,6vw,90px)] pt-[clamp(40px,4.6vw,66px)] pb-[clamp(40px,4.6vw,66px)] text-center">
+      <div className="sheet mx-auto max-w-[1240px] px-[clamp(20px,6vw,90px)] pt-[clamp(40px,4.6vw,66px)] pb-0 text-center">
         <p className="mb-[clamp(14px,1.5vw,22px)] font-heading text-[clamp(17px,1.5vw,21px)] leading-[1.35] text-balance text-muted-foreground">
           {t("eyebrow")}
         </p>
@@ -27,6 +28,10 @@ export function HomeHero() {
             <ArrowDownIcon />
           </a>
         </div>
+        <div aria-hidden="true" className="h-[clamp(352px,36.6vw,552px)]" />
+      </div>
+      <div className="relative mx-auto mt-[calc(-1*clamp(230px,28vw,430px))] max-w-[1040px] px-[clamp(14px,2vw,24px)] tracking-[-0.003em]">
+        <Stage />
       </div>
     </section>
   );

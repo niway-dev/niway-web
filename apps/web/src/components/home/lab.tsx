@@ -1,6 +1,6 @@
 import { useTranslations } from "@niway-web/i18n";
 
-import { ArrowUpRightIcon } from "./icons";
+import { ArrowUpIcon, ArrowUpRightIcon } from "./icons";
 
 const PRODUCTS = [
   {
@@ -8,7 +8,8 @@ const PRODUCTS = [
     name: "rakoiName",
     description: "rakoiDescription",
     link: "rakoiLink",
-    href: null,
+    href: "#rakoi",
+    external: false,
   },
   {
     key: "wachiman",
@@ -16,6 +17,7 @@ const PRODUCTS = [
     description: "wachimanDescription",
     link: "wachimanLink",
     href: "https://github.com/niway-dev/wachiman",
+    external: true,
   },
   {
     key: "kaipu",
@@ -23,6 +25,7 @@ const PRODUCTS = [
     description: "kaipuDescription",
     link: "kaipuLink",
     href: "https://kaipu.app",
+    external: true,
   },
   {
     key: "laqi",
@@ -30,6 +33,7 @@ const PRODUCTS = [
     description: "laqiDescription",
     link: "laqiLink",
     href: "https://www.npmjs.com/package/laqi",
+    external: true,
   },
   {
     key: "yui",
@@ -37,6 +41,7 @@ const PRODUCTS = [
     description: "yuiDescription",
     link: "yuiLink",
     href: "https://askyui.app",
+    external: true,
   },
 ] as const;
 
@@ -59,37 +64,26 @@ export function LabSection() {
           {t("lead")}
         </p>
         <div className="mt-9">
-          {PRODUCTS.map(({ key, name, description, link, href }) =>
-            href ? (
-              <a
-                key={key}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={ROW_CLASS}
-              >
-                <span className="flex-[0_0_210px] font-heading text-[28px] leading-[1.25]">
-                  {t(name)}
-                </span>
-                <span className="flex-[1_1_380px] text-[17px] leading-[1.55] text-[#C9C9CF] text-pretty">
-                  {t(description)}
-                </span>
-                <span className="flex-[0_0_auto] text-base font-medium text-[#5FE3D8] underline underline-offset-[5px]">
-                  {t(link)}
-                  <ArrowUpRightIcon />
-                </span>
-              </a>
-            ) : (
-              <div key={key} className={ROW_CLASS}>
-                <span className="flex-[0_0_210px] font-heading text-[28px] leading-[1.25]">
-                  {t(name)}
-                </span>
-                <span className="flex-[1_1_380px] text-[17px] leading-[1.55] text-[#C9C9CF] text-pretty">
-                  {t(description)}
-                </span>
-              </div>
-            ),
-          )}
+          {PRODUCTS.map(({ key, name, description, link, href, external }) => (
+            <a
+              key={key}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              className={ROW_CLASS}
+            >
+              <span className="flex-[0_0_210px] font-heading text-[28px] leading-[1.25]">
+                {t(name)}
+              </span>
+              <span className="flex-[1_1_380px] text-[17px] leading-[1.55] text-[#C9C9CF] text-pretty">
+                {t(description)}
+              </span>
+              <span className="flex-[0_0_auto] text-base font-medium text-[#5FE3D8] underline underline-offset-[5px]">
+                {t(link)}
+                {external ? <ArrowUpRightIcon /> : <ArrowUpIcon />}
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
