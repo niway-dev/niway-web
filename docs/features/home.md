@@ -51,7 +51,7 @@ instead.
   `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`, HSTS without `preload`) and
   adds `Vary: Accept-Language, Cookie` on HTML; `public/_headers` applies the same security
   headers to static assets plus `Cache-Control: public, max-age=31536000, immutable` on
-  `/assets/*` and `/fonts/*`.
+  `/assets/*` (hashed names) and one week on `/fonts/*` (stable names).
 - `routes/index.tsx` only composes sections and defines `head`, reusing the locale
   from the root route's loader via `parentMatchPromise` and reading the copy from the
   `meta` namespace.

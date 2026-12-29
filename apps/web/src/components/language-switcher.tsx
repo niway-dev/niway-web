@@ -29,7 +29,7 @@ export function LanguageSwitcher() {
           key={code}
           type="button"
           lang={code}
-          aria-label={t(code)}
+          aria-label={`${code.toUpperCase()} – ${t(code)}`}
           aria-pressed={code === locale}
           onClick={() => handleChange(code)}
           className={

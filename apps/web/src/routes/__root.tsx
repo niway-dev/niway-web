@@ -36,18 +36,6 @@ export const Route = createRootRoute({
         content: "Niway",
       },
       {
-        property: "og:url",
-        content: "https://niway.dev/",
-      },
-      {
-        property: "og:locale",
-        content: "en_US",
-      },
-      {
-        property: "og:locale:alternate",
-        content: "es_PE",
-      },
-      {
         property: "og:title",
         content: "Niway — Independent Software Design & Development Studio",
       },
