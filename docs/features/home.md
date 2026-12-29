@@ -22,7 +22,7 @@ paths:
 `/` is the landing page for Niway: a grey desk with dotted paper sheets, Excalifont
 headings, tactile buttons, a layer stack, the process, our own lab products, about
 and a contact sheet. It renders in Spanish and English from the same URL, chosen by
-the existing locale cookie (or the request's `Accept-Language`, defaulting to `es`).
+the existing locale cookie (or the request's `Accept-Language`, defaulting to `en`).
 Everything visible is in the server HTML, and the page is composed from one file per
 section under `apps/web/src/components/home/`.
 
