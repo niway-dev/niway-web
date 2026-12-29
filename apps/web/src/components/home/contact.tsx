@@ -30,7 +30,7 @@ export function ContactSection() {
         ) : (
           <div className="flex flex-wrap items-stretch gap-x-16 gap-y-10">
             <div className="flex min-w-[min(280px,100%)] flex-[6_1_480px] flex-col">
-              <h2 className="text-[clamp(38px,4.6vw,62px)] leading-[1.1] tracking-[-0.01em]">
+              <h2 className="text-[clamp(38px,4.6vw,62px)] leading-[1.1] tracking-[-0.01em] text-pretty">
                 {t("title")}
               </h2>
               <p className="mt-[18px] max-w-[560px] text-lg leading-[1.6] text-[#3A3A3C] text-pretty">

@@ -3,11 +3,11 @@ import { useLocale, useTranslations } from "@niway-web/i18n";
 import { Button, Input, Label, Textarea } from "@niway-web/web-ui";
 
 import type { SubmitLeadInput } from "../lead.schema";
+import { isValidLeadEmail } from "../lead.email";
 import { submitLead } from "../lead.server";
 import { Sketchpad, type SketchpadHandle } from "./home/sketchpad";
 
 const CONTACT_EMAIL = "contact@niway.dev";
-const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const FIELD_CLASS =
   "h-[42px] bg-white px-[14px] py-0 text-[14px] leading-[1.55] text-[#111111] md:text-[14px] [@media(max-width:820px)]:text-[16px]! border-[#E5E5E5] placeholder:text-[#757575] focus-visible:border-[#C2184B] focus-visible:ring-[3px] focus-visible:ring-[rgba(255,40,80,0.22)] aria-invalid:border-[#E5484D] aria-invalid:ring-0 aria-invalid:focus-visible:border-[#E5484D]";
@@ -61,7 +61,7 @@ export function ContactForm() {
     const hasDrawing = pad !== null && !pad.isEmpty();
 
     const nextErrors: FieldErrors = {
-      email: !EMAIL_PATTERN.test(emailValue),
+      email: !isValidLeadEmail(emailValue),
       idea: ideaValue.length === 0 && !hasDrawing,
     };
 
@@ -108,7 +108,7 @@ export function ContactForm() {
       className="flex flex-wrap items-stretch gap-x-16 gap-y-10"
     >
       <div className="flex min-w-[min(280px,100%)] flex-[6_1_480px] flex-col">
-        <h2 className="text-[clamp(38px,4.6vw,62px)] leading-[1.1] tracking-[-0.01em]">
+        <h2 className="text-[clamp(38px,4.6vw,62px)] leading-[1.1] tracking-[-0.01em] text-pretty">
           {tContact("title")}
         </h2>
         <p className="mt-[18px] max-w-[560px] text-lg leading-[1.6] text-[#3A3A3C] text-pretty">

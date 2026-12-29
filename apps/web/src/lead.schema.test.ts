@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { isValidLeadEmail } from "./lead.email";
 import { submitLeadSchema } from "./lead.schema";
 
 const PNG_DATA_URL =
@@ -58,5 +59,42 @@ describe("submitLeadSchema", () => {
     expect(submitLeadSchema.safeParse({ ...base, sketch: "data:image/png;base64," }).success).toBe(
       false,
     );
+  });
+
+  it("client email check agrees with the server schema on good and bad addresses", () => {
+    const longestValidLocal = "a".repeat(200 - "@example.com".length);
+    const cases = [
+      { email: "person@example.com", valid: true },
+      { email: "a@b.co", valid: true },
+      { email: "first.last+tag@sub.example.co", valid: true },
+      { email: "o'brien@example.ie", valid: true },
+      { email: "user_name-1@example-domain.org", valid: true },
+      { email: "UPPER@EXAMPLE.COM", valid: true },
+      { email: "  person@example.com  ", valid: true },
+      { email: "a@x-.com", valid: true },
+      { email: `${longestValidLocal}@example.com`, valid: true },
+
+      { email: "not-an-email", valid: false },
+      { email: "", valid: false },
+      { email: "a@b.c", valid: false },
+      { email: "a..b@x.com", valid: false },
+      { email: "a@x.c1", valid: false },
+      { email: ".a@x.com", valid: false },
+      { email: "a.@x.com", valid: false },
+      { email: "a@-x.com", valid: false },
+      { email: "a@x..com", valid: false },
+      { email: "a@x", valid: false },
+      { email: "@example.com", valid: false },
+      { email: "a@@example.com", valid: false },
+      { email: "a b@example.com", valid: false },
+      { email: "a@exa_mple.com", valid: false },
+      { email: `${"a".repeat(200 - "@example.com".length + 1)}@example.com`, valid: false },
+    ];
+
+    for (const { email, valid } of cases) {
+      const server = submitLeadSchema.safeParse({ ...base, email, idea: "x" }).success;
+      expect(server, `server: ${JSON.stringify(email)}`).toBe(valid);
+      expect(isValidLeadEmail(email), `client: ${JSON.stringify(email)}`).toBe(valid);
+    }
   });
 });

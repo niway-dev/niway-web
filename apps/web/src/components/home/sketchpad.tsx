@@ -119,12 +119,16 @@ export const Sketchpad = forwardRef<SketchpadHandle>(function Sketchpad(_props, 
     const lastWidth = lastWidthRef.current;
     if (lastWidth > 0 && lastWidth !== width) {
       const scale = width / lastWidth;
-      for (const stroke of strokesRef.current) {
-        for (const point of stroke.points) {
-          point.x *= scale;
-          point.y *= scale;
+      const scaleStrokes = (strokes: Stroke[]) => {
+        for (const stroke of strokes) {
+          for (const point of stroke.points) {
+            point.x *= scale;
+            point.y *= scale;
+          }
         }
-      }
+      };
+      scaleStrokes(strokesRef.current);
+      scaleStrokes(oldStrokesRef.current);
     }
     lastWidthRef.current = width;
 
@@ -234,6 +238,7 @@ export const Sketchpad = forwardRef<SketchpadHandle>(function Sketchpad(_props, 
 
   const undo = useCallback(() => {
     if (strokesRef.current.length === 0) return;
+    activePointerRef.current = null;
     strokesRef.current.pop();
     if (strokesRef.current.length === 0) setHasStrokes(false);
     repaint();
@@ -241,6 +246,7 @@ export const Sketchpad = forwardRef<SketchpadHandle>(function Sketchpad(_props, 
 
   const clear = useCallback(() => {
     if (strokesRef.current.length === 0) return;
+    activePointerRef.current = null;
     oldStrokesRef.current = strokesRef.current;
     strokesRef.current = [];
     setCleared(true);
@@ -249,7 +255,8 @@ export const Sketchpad = forwardRef<SketchpadHandle>(function Sketchpad(_props, 
   }, [repaint]);
 
   const restore = useCallback(() => {
-    strokesRef.current = oldStrokesRef.current.slice();
+    strokesRef.current = oldStrokesRef.current;
+    oldStrokesRef.current = [];
     setCleared(false);
     setHasStrokes(strokesRef.current.length > 0);
     repaint();

@@ -159,10 +159,13 @@ same file covers local dev and migrations. No migrations folder is committed; ru
 The form is currently **off** behind the `contactForm` flag in
 `apps/web/src/features.ts` — the section renders a plain email CTA instead, and
 `submitLead` refuses to write. Before flipping the flag to `true`: apply the
-migration above, set the Worker secrets (`wrangler secret put DATABASE_URL` and
-`RESEND_API_KEY`, or add them to the `production` environment and have
-`release-web.yml` push them), and add rate limiting or Cloudflare Turnstile to the
-public endpoint, which stores images and sends email. Then flip the flag and release.
+migration above, set both Worker secrets (`cd apps/web && bunx wrangler secret put
+DATABASE_URL`, and likewise `RESEND_API_KEY`, or add them in the Cloudflare dashboard
+under the Worker's Settings → Variables and Secrets — `release-web.yml` only builds and
+deploys, it does not push secrets from GitHub, so the `production` environment carries
+only `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`), and add rate limiting or
+Cloudflare Turnstile to the public endpoint, which stores images and sends email. Then
+flip the flag and release.
 
 See `docs/features/home.md` for the form behaviour, provisioning checklist and the
 reasoning behind Neon Postgres + Drizzle + Resend.

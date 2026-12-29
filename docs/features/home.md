@@ -10,6 +10,7 @@ paths:
   - apps/web/src/components/logo.tsx
   - apps/web/src/components/language-switcher.tsx
   - apps/web/src/lead.schema.ts
+  - apps/web/src/lead.email.ts
   - apps/web/src/lead.schema.test.ts
   - apps/web/src/lead.server.ts
   - apps/web/src/db/schema.ts
@@ -74,16 +75,17 @@ instead.
   keeps the plain email CTA and address with no white column over the dotted paper;
   with the flag on the right-hand column is white as in the design.
 - `components/home/sketchpad.tsx` is a canvas with black, pink and teal pens, undo,
-  clear/restore and an off-screen hint. Strokes are stored in CSS pixels and drawn at
-  device-pixel-ratio scale; a `ResizeObserver` rescales strokes when the width changes
-  and repaints when height changes (for example when validation errors stretch the
-  row), skipping zero-width measurements. A single tap draws a dot so a sketch is
-  never a blank image. `toPng()` exports a white background at CSS pixel size;
-  `reset()` clears strokes and the restore buffer. Without a 2D context the pad is
-  replaced by the "no pad" message.
+  clear/restore and a hint drawn over the empty canvas. Strokes are stored in CSS pixels
+  and drawn at device-pixel-ratio scale; a `ResizeObserver` rescales strokes, including
+  those kept for restore, when the width changes and repaints when height changes (for
+  example when validation errors stretch the row), skipping zero-width measurements. A
+  single tap draws a dot so a sketch is never a blank image. `toPng()` exports a white
+  background at CSS pixel size; `reset()` clears strokes and the restore buffer. Without
+  a 2D context the pad is replaced by the "no pad" message.
 - `components/contact-form.tsx` client-validates email shape and that an idea or
-  drawing is present in plain TypeScript, using only the `SubmitLeadInput` type from
-  `lead.schema.ts`. Errors render under their field with `role="alert"` and focus moves
+  drawing is present in plain TypeScript, using the `SubmitLeadInput` type from
+  `lead.schema.ts` and the shared email check in `lead.email.ts`, which mirrors zod's
+  `z.email()`. Errors render under their field with `role="alert"` and focus moves
   to the first invalid field. Submitting disables the button; success clears the
   inputs and sketchpad, failure keeps the draft. The hidden `website` honeypot is
   off-screen, `aria-hidden`, not tabbable and `autocomplete="off"`. Shared `Input` and
@@ -107,8 +109,13 @@ instead.
   `apps/web/.env`, fill in `DATABASE_URL`, then from `apps/web` run
   `bun run db:generate` and `bun run db:migrate`. No migrations folder is committed;
   the table was never created, so there is no data to migrate.
-- Set `RESEND_API_KEY` as a Worker secret (`wrangler secret put RESEND_API_KEY`, or in
-  the `production` environment) and confirm the `leads@niway.dev` sender is verified.
+- Set both `DATABASE_URL` and `RESEND_API_KEY` as Cloudflare Worker secrets, from
+  `apps/web` run `bunx wrangler secret put DATABASE_URL` and
+  `bunx wrangler secret put RESEND_API_KEY` (or add them in the Cloudflare dashboard
+  under the Worker's Settings → Variables and Secrets), and confirm the `leads@niway.dev`
+  sender is verified in Resend. `release-web.yml` only builds and runs `wrangler deploy`;
+  it does not push secrets from GitHub, so the `production` environment only holds
+  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 - Add rate limiting or Cloudflare Turnstile to `submitLead`. The endpoint is public
   and stores up to 500,000 characters of base64 PNG per submission and triggers an
   email; the honeypot only catches naive bots.
