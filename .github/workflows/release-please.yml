@@ -14,9 +14,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The organization has no GitHub-hosted runner minutes to spare: RelayRunner picks
+  # the runner (the Mac mini first) and the relay job itself bills nothing.
+  # One relay routes one job.
+  relay-release-please:
+    uses: relayrunner/actions/.github/workflows/relay.yml@8c9194484afb92ce4678dcc8504e83b3e4ef2ad4 # v1.10.0
+    with:
+      os: linux
+
   release-please:
+    needs: relay-release-please
     name: Release Please
-    runs-on: ubuntu-latest
+    runs-on: ${{ needs.relay-release-please.outputs.runner }}
     # RELEASE_PLEASE_TOKEN lives in the `production` environment, where the repo
     # already keeps its secrets. A job only sees an environment's secrets when it
     # declares that environment; `production` has no protection rules, so this
