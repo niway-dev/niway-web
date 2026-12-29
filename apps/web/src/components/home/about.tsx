@@ -12,7 +12,7 @@ export function AboutSection() {
   return (
     <section
       id="nosotros"
-      className="mx-auto box-border max-w-[1304px] scroll-mt-[60px] px-8 pt-[clamp(72px,8vw,120px)] pb-[clamp(64px,7vw,104px)]"
+      className="mx-auto box-border max-w-[1304px] scroll-mt-[76px] px-8 pt-[clamp(72px,8vw,120px)] pb-[clamp(64px,7vw,104px)] [@media(max-width:820px)]:scroll-mt-[136px]"
     >
       <h2 className="text-[clamp(38px,4.6vw,62px)] leading-[1.1] tracking-[-0.01em]">
         {t("title")}
@@ -25,7 +25,7 @@ export function AboutSection() {
       </p>
       <div
         id="ways"
-        className="mt-10 scroll-mt-20 border-t border-[#C6C6C6] pt-[30px] shadow-[inset_0_1px_0_#FFFFFF]"
+        className="mt-10 scroll-mt-20 border-t border-[#C6C6C6] pt-[30px] shadow-[inset_0_1px_0_#FFFFFF] [@media(max-width:820px)]:scroll-mt-[136px]"
       >
         <h3 className="text-[30px] leading-[1.25] tracking-normal">{t("waysTitle")}</h3>
         <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(190px,100%),1fr))] gap-x-9 gap-y-7">

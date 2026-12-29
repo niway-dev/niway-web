@@ -33,7 +33,7 @@ export function ContactSection() {
   return (
     <section
       id="contacto"
-      className="scroll-mt-20 px-[clamp(16px,3vw,32px)] pb-[clamp(72px,8vw,120px)]"
+      className="scroll-mt-20 px-[clamp(16px,3vw,32px)] pb-[clamp(72px,8vw,120px)] [@media(max-width:820px)]:scroll-mt-[136px]"
     >
       <div className="sheet mx-auto box-border max-w-[1240px] px-[clamp(20px,5vw,76px)] py-[clamp(36px,5vw,76px)]">
         {ContactForm ? (

@@ -5,6 +5,7 @@ import { ArrowUpRightIcon } from "./icons";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
+  const tSystem = useTranslations("system");
 
   return (
     <footer className="border-t border-[#C6C6C6] shadow-[inset_0_1px_0_#FFFFFF]">
@@ -23,6 +24,7 @@ export function SiteFooter() {
           >
             {t("linkedin")}
             <ArrowUpRightIcon />
+            <span className="sr-only"> {tSystem("opensInNewTab")}</span>
           </a>
           <a
             href={`mailto:${t("email")}`}

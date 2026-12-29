@@ -1,10 +1,12 @@
+import type { Ref } from "react";
 import { useTranslations } from "@niway-web/i18n";
 
-export function ProductLayer() {
+export function ProductLayer({ layerRef }: { layerRef?: Ref<HTMLDivElement> }) {
   const t = useTranslations("stage.product");
 
   return (
     <div
+      ref={layerRef}
       style={{
         position: "absolute",
         inset: 0,

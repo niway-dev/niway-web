@@ -1,6 +1,7 @@
 {
   "nav": {
     "label": "Principal",
+    "skipToContent": "Saltar al contenido principal",
     "services": "Servicios",
     "process": "Proceso",
     "lab": "Lab",
@@ -138,7 +139,8 @@
     "serverErrorTitle": "Se nos quemó algo.",
     "serverErrorText": "Algo falló de nuestro lado. Ya lo estamos revisando.",
     "serverErrorCta": "Intentar de nuevo",
-    "loading": "Encendiendo…"
+    "loading": "Encendiendo…",
+    "opensInNewTab": "(se abre en una nueva pestaña)"
   },
   "meta": {
     "title": "Niway — Estudio independiente de diseño y desarrollo de software",

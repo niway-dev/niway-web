@@ -38,7 +38,11 @@ function HomePage() {
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <HomeHeader />
-      <main id="inicio">
+      <main
+        id="inicio"
+        tabIndex={-1}
+        className="scroll-mt-[76px] focus:outline-none [@media(max-width:820px)]:scroll-mt-[136px]"
+      >
         <HomeHero />
         <LayersSection />
         <ProcessSection />

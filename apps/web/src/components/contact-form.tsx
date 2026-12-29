@@ -10,10 +10,10 @@ import { Sketchpad, type SketchpadHandle } from "./home/sketchpad";
 const CONTACT_EMAIL = "contact@niway.dev";
 
 const FIELD_CLASS =
-  "h-[42px] bg-white px-[14px] py-0 text-[14px] leading-[1.55] text-[#111111] md:text-[14px] [@media(max-width:820px)]:text-[16px]! border-[#E5E5E5] placeholder:text-[#757575] focus-visible:border-[#C2184B] focus-visible:ring-[3px] focus-visible:ring-[rgba(255,40,80,0.22)] aria-invalid:border-[#E5484D] aria-invalid:ring-0 aria-invalid:focus-visible:border-[#E5484D]";
+  "h-[42px] bg-white px-[14px] py-0 text-[14px] leading-[1.55] text-[#111111] md:text-[14px] [@media(max-width:820px)]:text-[16px]! border-[#E5E5E5] placeholder:text-[#757575] focus-visible:border-[#C2184B] focus-visible:ring-[3px] focus-visible:ring-[rgba(255,40,80,0.22)] aria-invalid:border-[#B3123F] aria-invalid:ring-0 aria-invalid:focus-visible:border-[#B3123F]";
 
 const TEXTAREA_CLASS =
-  "h-[260.5625px] resize-y bg-white px-3 py-2.5 text-[14px] leading-[1.55] text-[#111111] md:text-[14px] [@media(max-width:820px)]:text-[16px]! border-[#E5E5E5] placeholder:text-[#757575] focus-visible:border-[#C2184B] focus-visible:ring-[3px] focus-visible:ring-[rgba(255,40,80,0.22)] aria-invalid:border-[#E5484D] aria-invalid:ring-0 aria-invalid:focus-visible:border-[#E5484D]";
+  "h-[260.5625px] resize-y bg-white px-3 py-2.5 text-[14px] leading-[1.55] text-[#111111] md:text-[14px] [@media(max-width:820px)]:text-[16px]! border-[#E5E5E5] placeholder:text-[#757575] focus-visible:border-[#C2184B] focus-visible:ring-[3px] focus-visible:ring-[rgba(255,40,80,0.22)] aria-invalid:border-[#B3123F] aria-invalid:ring-0 aria-invalid:focus-visible:border-[#B3123F]";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -97,7 +97,7 @@ export function ContactForm() {
     }
   }
 
-  const errorClass = "text-[13px] leading-[1.55] text-[#E5484D]";
+  const errorClass = "text-[13px] leading-[1.55] text-[#B3123F]";
 
   return (
     <form

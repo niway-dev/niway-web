@@ -235,7 +235,21 @@
 
 .tab:focus-visible {
   outline: 3px solid #1e1e1e;
-  outline-offset: -6px;
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #1e1e1e;
+  outline-offset: 2px;
+}
+
+.slab-dark a:focus-visible,
+.slab-dark button:focus-visible,
+.slab-dark [tabindex]:focus-visible {
+  outline: 2px solid #5fe3d8;
+  outline-offset: 3px;
 }
 
 .ink {
@@ -283,6 +297,7 @@
 
   .stage {
     aspect-ratio: 4 / 5 !important;
+    scroll-margin-top: 210px;
   }
 }
 

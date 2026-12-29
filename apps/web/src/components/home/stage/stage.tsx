@@ -78,6 +78,12 @@ function setLayerWidth(element: HTMLElement | null, value: number, offset: numbe
   element.style.visibility = value <= 0 ? "hidden" : "visible";
 }
 
+function setLayerHidden(element: HTMLElement | null, hidden: boolean): void {
+  if (!element) return;
+  if (hidden) element.setAttribute("aria-hidden", "true");
+  else element.removeAttribute("aria-hidden");
+}
+
 export function Stage() {
   const t = useTranslations("stage");
 
@@ -90,6 +96,7 @@ export function Stage() {
 
   const stageRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const productRef = useRef<HTMLDivElement>(null);
   const paperRef = useRef<HTMLDivElement>(null);
   const filmRef = useRef<HTMLDivElement>(null);
   const knobARef = useRef<HTMLDivElement>(null);
@@ -128,6 +135,9 @@ export function Stage() {
 
     setLayerWidth(paperRef.current, a, 30);
     setLayerWidth(filmRef.current, b, 20);
+    setLayerHidden(paperRef.current, a <= 0);
+    setLayerHidden(filmRef.current, b <= a);
+    setLayerHidden(productRef.current, b >= 100);
 
     const rail = railRef.current;
     const knobA = knobARef.current;
@@ -142,8 +152,14 @@ export function Stage() {
 
     const inputA = inputARef.current;
     const inputB = inputBRef.current;
-    if (inputA) inputA.value = String(a);
-    if (inputB) inputB.value = String(b);
+    if (inputA) {
+      inputA.value = String(a);
+      inputA.setAttribute("aria-valuetext", `${Math.round(a)}%`);
+    }
+    if (inputB) {
+      inputB.value = String(b);
+      inputB.setAttribute("aria-valuetext", `${Math.round(b)}%`);
+    }
   }, []);
 
   const glide = useCallback(
@@ -427,7 +443,7 @@ export function Stage() {
           }}
         />
 
-        <ProductLayer />
+        <ProductLayer layerRef={productRef} />
         <WireframeLayer layerRef={filmRef} />
         <SketchLayer layerRef={paperRef} />
       </div>
@@ -471,6 +487,7 @@ export function Stage() {
           defaultValue={VIEW_POSITIONS.all.a}
           onChange={handleInputA}
           aria-label={t("sliderDraw")}
+          aria-valuetext={`${VIEW_POSITIONS.all.a}%`}
           style={{
             position: "absolute",
             left: 0,
@@ -491,6 +508,7 @@ export function Stage() {
           defaultValue={VIEW_POSITIONS.all.b}
           onChange={handleInputB}
           aria-label={t("sliderWire")}
+          aria-valuetext={`${VIEW_POSITIONS.all.b}%`}
           style={{
             position: "absolute",
             right: 0,

@@ -14,7 +14,7 @@ export function ProcessSection() {
   return (
     <section
       id="proceso"
-      className="scroll-mt-[60px] px-[clamp(16px,3vw,32px)] py-[clamp(40px,5vw,72px)]"
+      className="scroll-mt-[76px] px-[clamp(16px,3vw,32px)] py-[clamp(40px,5vw,72px)] [@media(max-width:820px)]:scroll-mt-[136px]"
     >
       <div className="mx-auto max-w-[1240px]">
         <h2 className="mb-9 text-[clamp(38px,4.6vw,62px)] leading-[1.1] tracking-[-0.01em]">
