@@ -1,8 +1,10 @@
 import { useRouter } from "@tanstack/react-router";
 import { useLocale, useSetLocale, useTranslations, type Locale } from "@niway-web/i18n";
-import { Button } from "@niway-web/web-ui";
 
 const LOCALES: Locale[] = ["en", "es"];
+
+const ITEM_CLASS =
+  "px-2 py-2.5 font-heading text-[18px] underline-offset-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export function LanguageSwitcher() {
   const locale = useLocale();
@@ -13,22 +15,28 @@ export function LanguageSwitcher() {
   function handleChange(next: Locale) {
     if (next === locale) return;
     setLocale(next);
-    router.invalidate();
+    // `sync` waits for the loaders before recomputing head, so the title and
+    // description switch with the visible copy.
+    void router.invalidate({ sync: true });
   }
 
   return (
-    <div className="flex items-center gap-0.5" aria-label={t("label")}>
+    <div className="flex items-center" role="group" aria-label={t("label")}>
       {LOCALES.map((code) => (
-        <Button
+        <button
           key={code}
           type="button"
-          variant={code === locale ? "secondary" : "ghost"}
-          size="xs"
+          lang={code}
           aria-pressed={code === locale}
           onClick={() => handleChange(code)}
+          className={
+            code === locale
+              ? `${ITEM_CLASS} text-foreground underline decoration-2`
+              : `${ITEM_CLASS} text-[#5F5F64] hover:text-foreground`
+          }
         >
           {code.toUpperCase()}
-        </Button>
+        </button>
       ))}
     </div>
   );

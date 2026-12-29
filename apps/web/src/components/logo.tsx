@@ -68,9 +68,11 @@ export function NiwayMarkMono({ className }: { className?: string }) {
 
 export function NiwayLogo({ className }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-2 ${className ?? ""}`}>
-      <NiwayMark className="h-7 w-7" />
-      <span className="font-heading text-2xl font-bold tracking-tight text-brand-pink">NIWAY</span>
+    <div className={`flex items-center gap-[15px] ${className ?? ""}`}>
+      <NiwayMark className="h-[34px] w-auto" />
+      <span className="font-sans text-[29px] leading-none font-bold tracking-[-0.06em] text-brand-pink">
+        NIWAY
+      </span>
     </div>
   );
 }

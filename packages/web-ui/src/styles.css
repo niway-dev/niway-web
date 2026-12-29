@@ -15,8 +15,8 @@
   --brand-teal: #02dfce;
   --brand-violet: #8b5cf6;
 
-  --background: #fafafa;
-  --foreground: #0f1115;
+  --background: #e6e6e6;
+  --foreground: #1e1e1e;
   --card: #ffffff;
   --card-foreground: #0f1115;
   --popover: #ffffff;
@@ -26,7 +26,7 @@
   --secondary: #f4f4f5;
   --secondary-foreground: #0f1115;
   --muted: #f4f4f5;
-  --muted-foreground: #71717a;
+  --muted-foreground: #55555a;
   --accent: #ede9fe;
   --accent-foreground: #6d28d9;
   --destructive: #ff3864;
@@ -112,8 +112,9 @@
 }
 
 @theme inline {
-  --font-sans: "Inter", sans-serif;
-  --font-heading: "Space Grotesk", sans-serif;
+  --font-sans: "Geist", sans-serif;
+  --font-heading: "Excalifont", "Caveat", cursive;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
   --color-brand-pink: var(--brand-pink);
   --color-brand-orange: var(--brand-orange);
   --color-brand-teal: var(--brand-teal);
@@ -184,5 +185,6 @@
   h5,
   h6 {
     @apply font-heading;
+    font-weight: 400;
   }
 }

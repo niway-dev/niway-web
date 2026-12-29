@@ -1,0 +1,13 @@
+Excalifont
+==========
+
+File: excalifont.woff2 (self-hosted heading font)
+
+Foundry: TypeTogether — https://www.type-together.com
+Original home: Excalidraw's Excalifont
+License: SIL Open Font License, Version 1.1 — https://openfontlicense.org
+
+Excalifont is redistributed under the SIL Open Font License 1.1. It may be
+used, studied, modified, and redistributed freely, including bundled with
+commercial software, as long as it is not sold by itself. The copyright notice
+and this license must accompany the font when it is redistributed.
