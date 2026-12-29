@@ -36,6 +36,26 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
           "Work directly with senior engineers in Lima, Peru. Niway designs and builds web, mobile, and desktop software from first sketch to launch.",
       },
       {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:site_name",
+        content: "Niway",
+      },
+      {
+        property: "og:url",
+        content: "https://niway.dev/",
+      },
+      {
+        property: "og:locale",
+        content: "en_US",
+      },
+      {
+        property: "og:locale:alternate",
+        content: "es_PE",
+      },
+      {
         property: "og:title",
         content: "Niway — Independent Software Design & Development Studio",
       },
@@ -76,6 +96,10 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       {
         name: "twitter:image",
         content: "https://niway.dev/og-image.png",
+      },
+      {
+        name: "twitter:image:alt",
+        content: "Niway — Every product starts with a sketch.",
       },
       {
         name: "theme-color",

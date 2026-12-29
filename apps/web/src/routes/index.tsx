@@ -19,15 +19,24 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const locale = loaderData?.locale ?? DEFAULT_LOCALE;
     const meta = messages[locale].meta;
+    const ogLocale = locale === "es" ? "es_PE" : "en_US";
+    const ogAlternateLocale = locale === "es" ? "en_US" : "es_PE";
     return {
+      links: [{ rel: "canonical", href: "https://niway.dev/" }],
       meta: [
         { title: meta.title },
         { name: "description", content: meta.description },
+        { property: "og:url", content: "https://niway.dev/" },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "Niway" },
+        { property: "og:locale", content: ogLocale },
+        { property: "og:locale:alternate", content: ogAlternateLocale },
         { property: "og:title", content: meta.title },
         { property: "og:description", content: meta.description },
         { property: "og:image:alt", content: meta.imageAlt },
         { name: "twitter:title", content: meta.title },
         { name: "twitter:description", content: meta.description },
+        { name: "twitter:image:alt", content: meta.imageAlt },
       ],
     };
   },
