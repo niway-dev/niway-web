@@ -10,6 +10,18 @@ export function ArrowDownIcon({ className = "" }: { className?: string }) {
   );
 }
 
+export function ArrowUpIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      className={`ml-[0.15em] inline h-[0.8em] w-[0.8em] align-[-0.06em] fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] ${className}`}
+    >
+      <path d="M10 17 V3 M4.5 8.5 L10 3 L15.5 8.5" />
+    </svg>
+  );
+}
+
 export function ArrowUpRightIcon({ className = "" }: { className?: string }) {
   return (
     <svg

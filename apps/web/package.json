@@ -5,6 +5,7 @@
   "scripts": {
     "build": "vite build",
     "check-types": "tsc --noEmit",
+    "test": "vitest run",
     "serve": "vite preview",
     "dev": "vite dev",
     "deploy": "vite build && wrangler deploy",
@@ -52,6 +53,7 @@
     "drizzle-kit": "^0.31.11",
     "typescript": "^5",
     "vite": "^8.4.6",
+    "vitest": "^4.1.12",
     "wrangler": "^4.177.0"
   }
 }
