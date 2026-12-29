@@ -14,7 +14,10 @@ import { ProcessSection } from "../components/home/process";
 export const Route = createFileRoute("/")({
   loader: async ({ parentMatchPromise }) => {
     const parent = await parentMatchPromise;
-    return { locale: parent.loaderData?.locale ?? DEFAULT_LOCALE };
+    return {
+      locale: parent.loaderData?.locale ?? DEFAULT_LOCALE,
+      year: new Date().getUTCFullYear(),
+    };
   },
   head: ({ loaderData }) => {
     const locale = loaderData?.locale ?? DEFAULT_LOCALE;
@@ -44,6 +47,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const { year } = Route.useLoaderData();
+
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <HomeHeader />
@@ -60,7 +65,7 @@ function HomePage() {
         <AboutSection />
         <ContactSection />
       </main>
-      <SiteFooter />
+      <SiteFooter year={year} />
     </div>
   );
 }

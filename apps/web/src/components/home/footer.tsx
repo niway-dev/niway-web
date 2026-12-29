@@ -3,7 +3,7 @@ import { useTranslations } from "@niway-web/i18n";
 import { NiwayLogo } from "../logo";
 import { ArrowUpRightIcon } from "./icons";
 
-export function SiteFooter() {
+export function SiteFooter({ year }: { year: number }) {
   const t = useTranslations("footer");
   const tSystem = useTranslations("system");
 
@@ -32,7 +32,7 @@ export function SiteFooter() {
           >
             {t("email")}
           </a>
-          <span>{t("copyright", { year: new Date().getFullYear() })}</span>
+          <span>{t("copyright", { year })}</span>
         </div>
       </div>
     </footer>
