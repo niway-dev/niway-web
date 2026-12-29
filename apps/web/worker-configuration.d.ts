@@ -4,6 +4,7 @@
 declare namespace Cloudflare {
   interface Env {
     ASSETS: Fetcher;
+    LEAD_RATE_LIMITER: RateLimit;
   }
 }
 interface Env extends Cloudflare.Env {}

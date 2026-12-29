@@ -15,6 +15,7 @@ paths:
   - apps/web/src/lead.email.ts
   - apps/web/src/lead.schema.test.ts
   - apps/web/src/lead.functions.ts
+  - apps/web/wrangler.jsonc
   - apps/web/src/db/schema.ts
   - apps/web/src/features.ts
   - apps/web/src/index.css
@@ -102,10 +103,13 @@ instead.
   (max 200), optional trimmed idea (max 4000), optional PNG data URL sketch (max
   500,000 chars, real signature checked), locale, at least one of idea/sketch, and the
   `niwayRef` honeypot.
-- `lead.functions.ts` checks the flag, logs a warning without personal data and
-  returns success without storing or emailing when the honeypot is filled, inserts
-  explicit columns (`niwayRef` never reaches the table, empty idea becomes null) and
-  returns only the row id. The Resend request attaches
+- `lead.functions.ts` checks the flag, enforces per-IP rate limiting via the
+  Cloudflare Workers `LEAD_RATE_LIMITER` binding (`wrangler.jsonc`, 5 requests per
+  60s per location, responding 429 with `Retry-After: 60` and logging without
+  personal data), logs a warning without personal data and returns success without
+  storing or emailing when the honeypot is filled, inserts explicit columns
+  (`niwayRef` never reaches the table, empty idea becomes null) and returns only the
+  row id. The Resend request attaches
   the sketch as `sketch.png` with the raw base64 payload (no `data:` prefix); email is
   best-effort, so a Resend failure still keeps the saved lead.
 - `db/schema.ts` defines `leads`: `id`, `email`, nullable `idea`, nullable text
@@ -125,9 +129,11 @@ instead.
   it does not push Worker secrets from GitHub, so the `production` environment only holds
   deployment and release credentials (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
   and `RELEASE_PLEASE_TOKEN`).
-- Add rate limiting or Cloudflare Turnstile to `submitLead`. The endpoint is public
-  and stores up to 500,000 characters of base64 PNG per submission and triggers an
-  email; the honeypot only catches naive bots.
+- Basic rate limiting is wired in via the Cloudflare Workers `LEAD_RATE_LIMITER`
+  binding in `apps/web/wrangler.jsonc` (5 requests / 60s per client IP, no extra
+  account secrets). Add Cloudflare Turnstile if spam becomes an issue, since the
+  endpoint accepts up to 500,000 characters of base64 PNG per submission and triggers
+  an email.
 - Flip `features.contactForm` to `true`, rebuild and release. `submitLead` refuses
   writes while the flag is off.
 
@@ -141,8 +147,8 @@ instead.
 - **The lead form stays behind the `contactForm` flag; while it is off the contact
   sheet shows the email button and address.** Why: the Neon `leads` table and Resend
   key are not provisioned, and a dead form loses leads. _Rejected:_ shipping the form
-  live before the backend exists. _Reopen when:_ the table and secrets exist and
-  rate limiting or Turnstile is in place.
+  live before the backend exists. _Reopen when:_ the table and secrets exist (basic
+  Workers rate limiting is already in place; add Turnstile if spam warrants it).
 - **The lead form asks only for email, an idea and an optional sketch; `leads` drops
   name, company, type, timeline and budget.** Why: the design asks for these only, and
   the table was never created so there is nothing to migrate. _Rejected:_ keeping the

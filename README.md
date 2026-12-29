@@ -126,9 +126,9 @@ DATABASE_URL`, and likewise `RESEND_API_KEY`, or add them in the Cloudflare dash
 under the Worker's Settings → Variables and Secrets — `release-web.yml` only builds and
 deploys, it does not push Worker secrets from GitHub, so the `production` environment only
 holds deployment and release credentials: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
-and `RELEASE_PLEASE_TOKEN`), and add rate limiting or
-Cloudflare Turnstile to the public endpoint, which stores images and sends email. Then
-flip the flag and release.
+and `RELEASE_PLEASE_TOKEN`). Basic rate limiting is already configured via the
+`LEAD_RATE_LIMITER` Workers binding in `apps/web/wrangler.jsonc` (5 requests / 60s per IP);
+add Cloudflare Turnstile if stronger bot protection is needed. Then flip the flag and release.
 
 See `docs/features/home.md` for the form behaviour, provisioning checklist and the
 reasoning behind Neon Postgres + Drizzle + Resend.
