@@ -185,7 +185,6 @@ export function LayersSection() {
               <button
                 key={key}
                 type="button"
-                aria-pressed={active === key}
                 className="layer-row flex w-full cursor-pointer flex-wrap items-baseline gap-x-6 gap-y-1 border-0 border-t border-[#C6C6C6] px-3.5 py-[18px] text-left text-foreground shadow-[inset_0_1px_0_#FFFFFF]"
                 style={{ background: active === key ? "rgba(255,255,255,.55)" : "transparent" }}
                 onClick={() => setActive(key)}

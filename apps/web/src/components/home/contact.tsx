@@ -1,5 +1,5 @@
 import { useTranslations } from "@niway-web/i18n";
-import { Button } from "@niway-web/web-ui";
+import { buttonVariants, cn } from "@niway-web/web-ui";
 
 import { features } from "../../features";
 import { ContactForm } from "../contact-form";
@@ -28,19 +28,22 @@ export function ContactSection() {
               {t("lead")}
             </p>
           </div>
-          <div className="flex min-w-[min(280px,100%)] flex-[4_1_320px] flex-col gap-5 bg-white px-0 py-1.5 box-border">
+          <div
+            className={cn(
+              "flex min-w-[min(280px,100%)] flex-[4_1_320px] flex-col gap-5 box-border",
+              features.contactForm && "bg-white px-0 py-1.5",
+            )}
+          >
             {features.contactForm ? (
               <ContactForm />
             ) : (
               <>
-                <Button
-                  variant="accent"
-                  size="hero"
-                  className="self-start"
-                  render={<a href={mailtoHref} />}
+                <a
+                  href={mailtoHref}
+                  className={cn(buttonVariants({ variant: "accent", size: "hero" }), "self-start")}
                 >
                   {tContactForm("emailFallbackCta")}
-                </Button>
+                </a>
                 <p className="mt-auto text-base leading-[1.6] text-[#3A3A3C]">
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}

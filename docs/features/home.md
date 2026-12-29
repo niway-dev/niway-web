@@ -54,9 +54,11 @@ section under `apps/web/src/components/home/`.
   sheet shows the email button and address.** Why: the Neon `leads` table and Resend
   key are not provisioned, and a dead form loses leads. _Rejected:_ shipping the form
   live before the backend exists. _Reopen when:_ the table and secrets exist.
-- **The form asks only for email, idea and sketch; `leads` drops name, company, type,
-  timeline and budget.** Why: the design asks for these only, and the table was never
-  created so there is nothing to migrate. _Rejected:_ keeping the old nine-field form.
+- **Planned, not yet implemented: the form will ask only for email, idea and sketch,
+  and `leads` will drop name, company, type, timeline and budget.** Why: the design
+  asks for these only, and the table was never created so there is nothing to migrate.
+  The current `ContactForm` and schema are unchanged on this branch; the form rewrite
+  and table trim land in step 3. _Rejected:_ keeping the old nine-field form.
   _Reopen when:_ triage by email proves too slow.
 - **The founder portrait frame is not rendered until there is a picture.** Why: the
   design holds a placeholder ("Foto o dibujo de Cristian") that must not reach

@@ -98,7 +98,6 @@
   "contactForm": {
     "title": "Tell us about your project.",
     "subtitle": "The more context you give us, the more useful our first response can be.",
-    "emailFallbackText": "Write to us with what you're building, who it's for, and what's blocking you today. The more context you give us, the more useful our first response can be. We reply within one business day.",
     "emailFallbackCta": "Send us an email",
     "emailFallbackSubject": "New project inquiry",
     "nameLabel": "Name",

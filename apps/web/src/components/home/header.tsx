@@ -1,5 +1,5 @@
 import { useTranslations } from "@niway-web/i18n";
-import { Button } from "@niway-web/web-ui";
+import { buttonVariants, cn } from "@niway-web/web-ui";
 
 import { LanguageSwitcher } from "../language-switcher";
 import { NiwayLogo } from "../logo";
@@ -22,7 +22,7 @@ export function HomeHeader() {
         </a>
         <nav
           aria-label={t("label")}
-          className="flex min-w-0 flex-[1_1_auto] gap-7 font-heading text-[18px] max-[820px]:order-3 max-[820px]:w-full max-[820px]:overflow-x-auto max-[820px]:[&_a]:whitespace-nowrap"
+          className="flex min-w-0 flex-[1_1_auto] gap-7 font-heading text-[18px] [@media(max-width:820px)]:order-3 [@media(max-width:820px)]:w-full [@media(max-width:820px)]:overflow-x-auto [@media(max-width:820px)]:[&_a]:whitespace-nowrap"
         >
           {NAV_LINKS.map(({ key, href }) => (
             <a key={key} href={href} className="py-2.5 text-foreground hover:text-[#C2184B]">
@@ -32,10 +32,13 @@ export function HomeHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-[18px] font-heading text-[18px]">
           <LanguageSwitcher />
-          <div className="max-[520px]:hidden">
-            <Button variant="raised" size="header" render={<a href="#contacto" />}>
+          <div className="[@media(max-width:520px)]:hidden">
+            <a
+              href="#contacto"
+              className={cn(buttonVariants({ variant: "raised", size: "header" }))}
+            >
               {t("cta")}
-            </Button>
+            </a>
           </div>
         </div>
       </div>

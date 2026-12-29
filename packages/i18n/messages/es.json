@@ -98,7 +98,6 @@
   "contactForm": {
     "title": "Cuéntanos tu proyecto.",
     "subtitle": "Mientras más contexto nos des, más útil será nuestra primera respuesta.",
-    "emailFallbackText": "Escríbenos contándonos qué estás construyendo, para quién y qué te está bloqueando hoy. Mientras más contexto nos des, más útil será nuestra primera respuesta. Respondemos en un día hábil.",
     "emailFallbackCta": "Escríbenos un correo",
     "emailFallbackSubject": "Consulta sobre un proyecto",
     "nameLabel": "Nombre",

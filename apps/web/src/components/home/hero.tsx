@@ -1,5 +1,5 @@
 import { useTranslations } from "@niway-web/i18n";
-import { Button } from "@niway-web/web-ui";
+import { buttonVariants, cn } from "@niway-web/web-ui";
 
 import { ArrowDownIcon } from "./icons";
 
@@ -19,13 +19,13 @@ export function HomeHero() {
           {t("lead")}
         </p>
         <div className="mt-[clamp(28px,3vw,42px)] flex flex-wrap justify-center gap-x-[18px] gap-y-4">
-          <Button variant="accent" size="hero" render={<a href="#contacto" />}>
+          <a href="#contacto" className={cn(buttonVariants({ variant: "accent", size: "hero" }))}>
             {t("ctaPrimary")}
-          </Button>
-          <Button variant="raised" size="hero" render={<a href="#lab" />}>
+          </a>
+          <a href="#lab" className={cn(buttonVariants({ variant: "raised", size: "hero" }))}>
             {t("ctaSecondary")}
             <ArrowDownIcon />
-          </Button>
+          </a>
         </div>
       </div>
     </section>
