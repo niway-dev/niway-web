@@ -9,7 +9,7 @@ import { I18nProvider, messages } from "@niway-web/i18n";
 import { persistLocaleWeb } from "@niway-web/i18n/web";
 import { Toaster } from "@niway-web/web-ui";
 
-import { getInitialLocale } from "../i18n.server";
+import { getInitialLocale } from "../i18n.functions";
 import appCss from "../index.css?url";
 
 export interface RouterAppContext {

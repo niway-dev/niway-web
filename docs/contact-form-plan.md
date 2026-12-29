@@ -1,7 +1,7 @@
 # Contact form — options and recommendation
 
 Status: **built** — option 3 (Drizzle + Resend), on **Neon Postgres**. The code
-is in `apps/web/src/db/`, `apps/web/src/lead.server.ts`, and
+is in `apps/web/src/db/`, `apps/web/src/lead.functions.ts`, and
 `apps/web/src/components/contact-form.tsx`; the Neon database and Resend key
 still need one-time provisioning — see the README's "Contact form / leads"
 section. This doc keeps the reasoning for picking a real database over the
@@ -51,7 +51,7 @@ Form POSTs to an Apps Script web app URL, which appends a row to a Sheet.
 A `leads` table (name, email, company, project type, description, timeline,
 budget range, locale, created_at) in Cloudflare D1, written through a
 TanStack Start server function (`createServerFn`, same pattern already used
-for `apps/web/src/i18n.server.ts`) — no separate backend app needed, `apps/web`
+for `apps/web/src/i18n.functions.ts`) — no separate backend app needed, `apps/web`
 already deploys to Cloudflare Workers.
 
 - **Pros:** zero new services, D1's free tier easily covers early-stage

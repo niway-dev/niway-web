@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, esmExternalRequirePlugin } from "vite";
 import react from "@vitejs/plugin-react";
 import dts from "vite-plugin-dts";
 import { resolve } from "node:path";
@@ -17,6 +17,13 @@ export default defineConfig({
     }),
     libInjectCss(),
     tailwindcss(),
+    // Some bundled CommonJS dependencies call `require("react")`. Rolldown keeps
+    // that call for externals, and it throws in the Worker, which has no
+    // `require`. This plugin turns it into an import. The externals must be
+    // listed here and not in `rollupOptions.external`, or it never sees them.
+    esmExternalRequirePlugin({
+      external: ["react", "react-dom", "react-markdown", "remark-gfm"],
+    }),
   ],
   resolve: {
     alias: {
@@ -31,7 +38,6 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react-markdown", "remark-gfm"],
       // Why does Style Code Injection Fail?
       // Source: https://www.npmjs.com/package/vite-plugin-lib-inject-css
       output: {
