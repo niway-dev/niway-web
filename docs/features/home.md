@@ -160,8 +160,7 @@ instead.
   on, the sheet lazy-loads the email + idea + optional sketch form; without a 2D
   context its pad is replaced by the "no pad" message. `submitLead` refuses writes
   unless the flag is on.
-- The Rakoi comparison stage has no feature flag. The contact form asks for email,
-  idea and optional sketch; the old nine-field form is gone.
+- The Rakoi comparison stage has no feature flag.
 - The about section has no portrait frame while the picture is missing.
 
 ## Gotchas
