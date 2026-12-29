@@ -18,7 +18,7 @@
   "type": "module",
   "scripts": {
     "prepare": "husky",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "format": "oxfmt --write .",
     "format:tracked": "git ls-files | grep -E '\\.(ts|tsx|js|jsx|json|jsonc|md|mdx)$' | xargs oxfmt --write",
     "format:check": "git ls-files | grep -E '\\.(ts|tsx|js|jsx|json|jsonc|md|mdx)$' | xargs oxfmt --check",
@@ -45,7 +45,7 @@
   },
   "lint-staged": {
     "*": [
-      "oxlint --no-error-on-unmatched-pattern",
+      "oxlint --deny-warnings --no-error-on-unmatched-pattern",
       "oxfmt --write"
     ]
   },
