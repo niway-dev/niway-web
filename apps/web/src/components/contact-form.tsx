@@ -13,7 +13,7 @@ import {
 } from "@niway-web/web-ui";
 import { Loader2 } from "lucide-react";
 
-import { submitLead } from "../lead.server";
+import { submitLead } from "../lead.functions";
 
 type Status = "idle" | "submitting" | "success" | "error";
 

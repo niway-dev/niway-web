@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/niway-dev/niway-web/compare/v1.2.0...v1.3.0) (2026-12-29)
+
+
+### Features
+
+* **web:** replace brand mark with the hand-and-flame logo ([#19](https://github.com/niway-dev/niway-web/issues/19)) ([5e2fdba](https://github.com/niway-dev/niway-web/commit/5e2fdbac3cb7145ec3e2117c643cfeb82dd0e23e))
+
+
+### Bug Fixes
+
+* **deps:** update dependencies and close known vulnerabilities ([#20](https://github.com/niway-dev/niway-web/issues/20)) ([def1d42](https://github.com/niway-dev/niway-web/commit/def1d421366aef35bd4015a84e6c7deb19af6ec7))
+
 ## [1.2.0](https://github.com/niway-dev/niway-web/compare/v1.1.0...v1.2.0) (2026-11-05)
 
 

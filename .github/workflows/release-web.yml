@@ -13,6 +13,9 @@ on:
     tags: ["v*.*.*"]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}
   # Stateless deploy: newest wins. Switch to `false` if this ever runs migrations —
@@ -50,5 +53,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: apps/web
-          wranglerVersion: "4.58.0"
+          wranglerVersion: "4.177.0"
           command: deploy
