@@ -174,39 +174,41 @@ export function LayersSection() {
           <p className="mt-[22px] max-w-[620px] text-lg leading-[1.6] text-[#3A3A3C] text-pretty">
             {t("lead")}
           </p>
-          <div
-            className="mt-[34px] flex flex-col"
-            onBlur={(event) => {
-              const next = event.relatedTarget instanceof Node ? event.relatedTarget : null;
-              if (!event.currentTarget.contains(next)) setActive(null);
-            }}
-          >
-            {ROWS.map(({ key, label, description, tech }) => (
-              <button
-                key={key}
-                type="button"
-                className="layer-row flex w-full cursor-pointer flex-wrap items-baseline gap-x-6 gap-y-1 border-0 border-t border-[#C6C6C6] px-3.5 py-[18px] text-left text-foreground shadow-[inset_0_1px_0_#FFFFFF]"
-                style={{ background: active === key ? "rgba(255,255,255,.55)" : "transparent" }}
-                onClick={() => setActive(key)}
-                onFocus={() => setActive(key)}
-                onPointerEnter={() => setActive(key)}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse") setActive(null);
-                }}
-              >
-                <span className="flex-[0_0_190px] font-heading text-[25px] leading-[1.3]">
-                  {t(label)}
-                </span>
-                <span className="block flex-[1_1_250px]">
-                  <span className="block text-base leading-normal text-[#3A3A3C]">
-                    {t(description)}
+          <div className="mt-[34px] flex flex-col">
+            <ul
+              className="m-0 flex list-none flex-col p-0"
+              onBlur={(event) => {
+                const next = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+                if (!event.currentTarget.contains(next)) setActive(null);
+              }}
+            >
+              {ROWS.map(({ key, label, description, tech }) => (
+                <li
+                  key={key}
+                  tabIndex={0}
+                  className="layer-row flex w-full cursor-pointer flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-[#C6C6C6] px-3.5 py-[18px] text-left text-foreground shadow-[inset_0_1px_0_#FFFFFF]"
+                  style={{ background: active === key ? "rgba(255,255,255,.55)" : "transparent" }}
+                  onClick={() => setActive(key)}
+                  onFocus={() => setActive(key)}
+                  onPointerEnter={() => setActive(key)}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType === "mouse") setActive(null);
+                  }}
+                >
+                  <span className="flex-[0_0_190px] font-heading text-[25px] leading-[1.3]">
+                    {t(label)}
                   </span>
-                  <span className="mt-1 block font-mono text-[13px] leading-normal text-[#5F5F64]">
-                    {t(tech)}
+                  <span className="block flex-[1_1_250px]">
+                    <span className="block text-base leading-normal text-[#3A3A3C]">
+                      {t(description)}
+                    </span>
+                    <span className="mt-1 block font-mono text-[13px] leading-normal text-[#5F5F64]">
+                      {t(tech)}
+                    </span>
                   </span>
-                </span>
-              </button>
-            ))}
+                </li>
+              ))}
+            </ul>
             <div className="border-t border-[#C6C6C6] px-3.5 pt-[18px] shadow-[inset_0_1px_0_#FFFFFF]">
               <p className="font-heading text-[21px] leading-[1.4]">{t("note")}</p>
               <p className="mt-0.5">
