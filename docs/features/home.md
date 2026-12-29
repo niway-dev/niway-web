@@ -57,9 +57,10 @@ instead.
   `meta` namespace.
 - The root route resolves the locale server-side, mounts the document shell and
   `I18nProvider` through `shellComponent` (so default error, not-found and pending
-  views stay inside `I18nProvider` even if a loader fails), preloads
-  `/fonts/excalifont.woff2` with `crossOrigin="anonymous"`, and loads Geist / Geist
-  Mono from Google Fonts.
+  views stay inside `I18nProvider` even if a loader fails), and preloads the
+  self-hosted `/fonts/excalifont.woff2` and `/fonts/geist-latin.woff2` files with
+  `crossOrigin="anonymous"`. Geist and Geist Mono are self-hosted under
+  `apps/web/public/fonts/` with no Google Fonts requests.
 - `packages/web-ui/src/styles.css` holds the desk tokens (`#E6E6E6` background,
   `#1E1E1E` foreground, `#55555A` muted), the font stacks and the 400 heading weight.
 - `apps/web/src/index.css` defines the named paper, slab, dark-slab and tear styles,
