@@ -135,7 +135,7 @@ reasoning behind Neon Postgres + Drizzle + Resend.
 
 ## 📚 Documentation
 
-`apps/fumadocs` is a separate Next.js + Fumadocs documentation site whose content is outdated, and `docs/` holds working notes.
+`apps/fumadocs` is a separate Next.js + Fumadocs documentation site, and `docs/` holds feature notes.
 
 ## 🏗️ Tech Stack
 
