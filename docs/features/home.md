@@ -119,8 +119,9 @@ instead.
   `bunx wrangler secret put RESEND_API_KEY` (or add them in the Cloudflare dashboard
   under the Worker's Settings → Variables and Secrets), and confirm the `leads@niway.dev`
   sender is verified in Resend. `release-web.yml` only builds and runs `wrangler deploy`;
-  it does not push secrets from GitHub, so the `production` environment only holds
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+  it does not push Worker secrets from GitHub, so the `production` environment only holds
+  deployment and release credentials (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+  and `RELEASE_PLEASE_TOKEN`).
 - Add rate limiting or Cloudflare Turnstile to `submitLead`. The endpoint is public
   and stores up to 500,000 characters of base64 PNG per submission and triggers an
   email; the honeypot only catches naive bots.

@@ -124,8 +124,9 @@ The form is currently **off** behind the `contactForm` flag in
 migration above, set both Worker secrets (`cd apps/web && bunx wrangler secret put
 DATABASE_URL`, and likewise `RESEND_API_KEY`, or add them in the Cloudflare dashboard
 under the Worker's Settings → Variables and Secrets — `release-web.yml` only builds and
-deploys, it does not push secrets from GitHub, so the `production` environment carries
-only `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`), and add rate limiting or
+deploys, it does not push Worker secrets from GitHub, so the `production` environment only
+holds deployment and release credentials: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+and `RELEASE_PLEASE_TOKEN`), and add rate limiting or
 Cloudflare Turnstile to the public endpoint, which stores images and sends email. Then
 flip the flag and release.
 
