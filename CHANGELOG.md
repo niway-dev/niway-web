@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.0](https://github.com/niway-dev/niway-web/compare/v1.3.0...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* **web:** add the Rakoi sketch-to-product comparison ([#15](https://github.com/niway-dev/niway-web/issues/15)) ([bc36a1c](https://github.com/niway-dev/niway-web/commit/bc36a1cba0e926901b2cc2f23acc974e00d83400))
+* **web:** build the handmade home shell ([#14](https://github.com/niway-dev/niway-web/issues/14)) ([2cbf144](https://github.com/niway-dev/niway-web/commit/2cbf144d884f389f30a0a42420276e915a4d665e))
+* **web:** replace the contact form with idea and sketch, behind the flag ([#18](https://github.com/niway-dev/niway-web/issues/18)) ([3232c17](https://github.com/niway-dev/niway-web/commit/3232c17630ef432b21b4cfae01ba566182967ee9))
+
 ## [1.3.0](https://github.com/niway-dev/niway-web/compare/v1.2.0...v1.3.0) (2026-12-29)
 
 
