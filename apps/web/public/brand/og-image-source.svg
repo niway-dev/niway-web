@@ -4,37 +4,50 @@
       <stop stop-color="#FF0074" />
       <stop offset="1" stop-color="#FF9C00" />
     </linearGradient>
-    <linearGradient id="og-headline-grad" x1="0" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF0074" />
-      <stop offset="1" stop-color="#FF9C00" />
-    </linearGradient>
-    <filter id="og-blur-lg" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="70" />
+    <pattern id="og-dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1.15" fill="#5E9CA3" />
+    </pattern>
+    <filter id="og-sheet-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.22" />
+      <feDropShadow dx="0" dy="36" stdDeviation="24" flood-color="#000000" flood-opacity="0.16" />
     </filter>
+    <style>
+      @font-face {
+        font-family: "Excalifont";
+        src: url("../fonts/excalifont.woff2") format("woff2");
+        font-display: swap;
+      }
+      .headline { font-family: "Excalifont", "Caveat", cursive; font-weight: 400; fill: #1E1E1E; }
+      .sans { font-family: "Geist", "Helvetica Neue", Arial, sans-serif; }
+    </style>
   </defs>
 
-  <rect width="1200" height="630" fill="#0F1115" />
+  <rect width="1200" height="630" fill="#E6E6E6" />
 
-  <!-- soft brand-color glow, matching the site's hero background blobs -->
-  <circle cx="1080" cy="60" r="220" fill="#FF0074" opacity="0.22" filter="url(#og-blur-lg)" />
-  <circle cx="120" cy="560" r="200" fill="#FF9C00" opacity="0.16" filter="url(#og-blur-lg)" />
-  <circle cx="1000" cy="600" r="180" fill="#02DFCE" opacity="0.14" filter="url(#og-blur-lg)" />
-
-  <!-- eyebrow -->
-  <text x="90" y="140" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#FF0074">PRODUCT STUDIO · LIMA / REMOTE</text>
-
-  <!-- mark + wordmark -->
-  <g transform="translate(92, 190) scale(0.168)">
-    <path d="M266.76 73.5167C266.76 47.721 262.406 22.9707 254.412 0C303.6 35.5532 345.31 81.3911 376.617 134.493C394.391 165.52 399.658 198.827 400.069 211.602C400.069 219.936 399.242 228.071 397.668 235.925C380.429 290.508 346.17 337.595 302.172 372.535C235.89 419.954 192.7 497.525 192.7 585.171C192.7 585.741 192.702 586.311 192.705 586.88C193.157 657.401 209.792 686.462 249.209 729.395C253.593 734.171 248.607 741.352 242.753 738.568C117.222 678.857 50.047 579.753 50.047 427C72.3624 452.98 98.0142 463.097 130.192 475.788L131.887 476.457C126.463 455.655 123.577 430.5 123.577 411.332C123.577 360.5 184.614 255 219.423 210.892C249.024 173.382 266.76 125.578 266.76 73.5167Z" fill="url(#og-mark-grad)" />
-    <path d="M508.692 675.173C601.267 580.24 635.208 500.773 606.5 372.535C562.453 500.492 485 520 443 520C575.5 434.5 552.669 305.713 461.5 179C457.432 265.241 425.318 359.164 362.435 410.211C295.15 464.831 247.011 518.316 247.011 601.199C247.011 686.087 254.667 715.25 335.239 749.594C335.855 749.857 336.531 750.001 337.201 749.996C394.306 749.583 470.651 714.183 508.692 675.173Z" fill="url(#og-mark-grad)" />
-    <path d="M0 941.229V792.229H166.5C213.5 773.728 260.5 671.728 300 681.228C337.014 690.13 336 696.228 285.5 811.728C470.5 815.728 513 823.228 629.5 672.229C648 655.727 695.5 658.228 686.5 705.728C649 802.227 552 933.227 405 941.229H0Z" fill="#38D6C4" />
+  <!-- dotted paper sheet with stacked edges -->
+  <g filter="url(#og-sheet-shadow)">
+    <rect x="70" y="74" width="1060" height="492" rx="3" fill="#C4C4C4" />
+    <rect x="70" y="68" width="1060" height="492" rx="3" fill="#C9C9C9" />
+    <rect x="70" y="64" width="1060" height="492" rx="3" fill="#CFCFCF" />
+    <rect x="70" y="58" width="1060" height="492" rx="3" fill="#FFFFFF" />
+    <rect x="70" y="58" width="1060" height="492" rx="3" fill="url(#og-dots)" />
   </g>
-  <text x="255" y="295" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="1" fill="#FAFAFA">NIWAY</text>
+
+  <!-- Niway lockup -->
+  <g transform="translate(130, 108)">
+    <g transform="scale(0.0743)">
+      <path d="M266.76 73.5167C266.76 47.721 262.406 22.9707 254.412 0C303.6 35.5532 345.31 81.3911 376.617 134.493C394.391 165.52 399.658 198.827 400.069 211.602C400.069 219.936 399.242 228.071 397.668 235.925C380.429 290.508 346.17 337.595 302.172 372.535C235.89 419.954 192.7 497.525 192.7 585.171C192.7 585.741 192.702 586.311 192.705 586.88C193.157 657.401 209.792 686.462 249.209 729.395C253.593 734.171 248.607 741.352 242.753 738.568C117.222 678.857 50.047 579.753 50.047 427C72.3624 452.98 98.0142 463.097 130.192 475.788L131.887 476.457C126.463 455.655 123.577 430.5 123.577 411.332C123.577 360.5 184.614 255 219.423 210.892C249.024 173.382 266.76 125.578 266.76 73.5167Z" fill="url(#og-mark-grad)" />
+      <path d="M508.692 675.173C601.267 580.24 635.208 500.773 606.5 372.535C562.453 500.492 485 520 443 520C575.5 434.5 552.669 305.713 461.5 179C457.432 265.241 425.318 359.164 362.435 410.211C295.15 464.831 247.011 518.316 247.011 601.199C247.011 686.087 254.667 715.25 335.239 749.594C335.855 749.857 336.531 750.001 337.201 749.996C394.306 749.583 470.651 714.183 508.692 675.173Z" fill="url(#og-mark-grad)" />
+      <path d="M0 941.229V792.229H166.5C213.5 773.728 260.5 671.728 300 681.228C337.014 690.13 336 696.228 285.5 811.728C470.5 815.728 513 823.228 629.5 672.229C648 655.727 695.5 658.228 686.5 705.728C649 802.227 552 933.227 405 941.229H0Z" fill="#38D6C4" />
+    </g>
+    <text x="84" y="61" class="sans" font-size="60" font-weight="700" letter-spacing="-3.5" fill="#EA3374">NIWAY</text>
+  </g>
 
   <!-- headline -->
-  <text x="90" y="410" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#FAFAFA">We steal the fire.</text>
-  <text x="90" y="478" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="url(#og-headline-grad)">You ship the product.</text>
+  <text x="600" y="322" class="headline" font-size="86" text-anchor="middle">Every product starts</text>
+  <text x="600" y="410" class="headline" font-size="86" text-anchor="middle">with a sketch.</text>
 
-  <!-- footer -->
-  <text x="90" y="560" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="500" fill="#9AA0AA">niway.dev</text>
+  <!-- footer line -->
+  <text x="130" y="502" class="sans" font-size="20" font-weight="500" fill="#55555A">Independent software studio · Lima, Peru</text>
+  <text x="1070" y="502" class="sans" font-size="20" font-weight="600" text-anchor="end" fill="#1E1E1E">niway.dev</text>
 </svg>

@@ -1,7 +1,7 @@
 {
   "name": "Niway",
   "short_name": "Niway",
-  "description": "We steal the fire. You ship the product.",
+  "description": "Niway is an independent software studio in Lima, Peru. We design and build web, mobile, and desktop software from first sketch to launch.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -14,7 +14,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#fafafa",
-  "background_color": "#fafafa",
+  "theme_color": "#E6E6E6",
+  "background_color": "#E6E6E6",
   "display": "standalone"
 }

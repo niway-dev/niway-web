@@ -28,21 +28,21 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "Niway — Product Studio | Web, Mobile & Backend",
+        title: "Niway — Independent Software Design & Development Studio",
       },
       {
         name: "description",
         content:
-          "Niway is a senior product studio building web, mobile, desktop, backend, and infrastructure for teams that want to ship.",
+          "Work directly with senior engineers in Lima, Peru. Niway designs and builds web, mobile, and desktop software from first sketch to launch.",
       },
       {
         property: "og:title",
-        content: "We steal the fire. You ship the product.",
+        content: "Niway — Independent Software Design & Development Studio",
       },
       {
         property: "og:description",
         content:
-          "A small senior product studio building digital products across web, mobile, desktop, backend, and infrastructure.",
+          "Work directly with senior engineers in Lima, Peru. Niway designs and builds web, mobile, and desktop software from first sketch to launch.",
       },
       {
         property: "og:image",
@@ -58,7 +58,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       },
       {
         property: "og:image:alt",
-        content: "Niway — We steal the fire. You ship the product.",
+        content: "Niway — Every product starts with a sketch.",
       },
       {
         name: "twitter:card",
@@ -66,12 +66,12 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       },
       {
         name: "twitter:title",
-        content: "We steal the fire. You ship the product.",
+        content: "Niway — Independent Software Design & Development Studio",
       },
       {
         name: "twitter:description",
         content:
-          "A small senior product studio building digital products across web, mobile, desktop, backend, and infrastructure.",
+          "Work directly with senior engineers in Lima, Peru. Niway designs and builds web, mobile, and desktop software from first sketch to launch.",
       },
       {
         name: "twitter:image",
@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       },
       {
         name: "theme-color",
-        content: "#fafafa",
+        content: "#E6E6E6",
       },
     ],
     links: [
@@ -129,7 +129,14 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700;800&display=swap",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/excalifont.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
       {
         rel: "stylesheet",
@@ -144,8 +151,8 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 // Critical inline styles to prevent flash of unstyled content
 const criticalStyles = `
   html, body {
-    background-color: #fafafa;
-    color: #0f1115;
+    background-color: #e6e6e6;
+    color: #1e1e1e;
     margin: 0;
     padding: 0;
   }
@@ -168,9 +175,7 @@ function RootDocument() {
       <body suppressHydrationWarning>
         {!isReady && (
           <div className="fixed inset-0 z-9999 flex items-center justify-center bg-background">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-brand-pink">
-              Niway
-            </h1>
+            <span className="font-heading text-2xl tracking-tight text-brand-pink">Niway</span>
           </div>
         )}
 

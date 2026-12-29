@@ -20,7 +20,7 @@ function NotFoundPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md space-y-4 text-center">
-        <h1 className="font-heading text-3xl font-bold">{t("notFoundTitle")}</h1>
+        <h1 className="font-heading text-4xl">{t("notFoundTitle")}</h1>
         <p className="text-muted-foreground">{t("notFoundText")}</p>
         <Link to="/" className="inline-block text-sm font-medium text-primary hover:underline">
           {t("notFoundCta")} →
@@ -35,7 +35,7 @@ function ServerErrorPage({ reset }: { reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md space-y-4 text-center">
-        <h1 className="font-heading text-3xl font-bold">{t("serverErrorTitle")}</h1>
+        <h1 className="font-heading text-4xl">{t("serverErrorTitle")}</h1>
         <p className="text-muted-foreground">{t("serverErrorText")}</p>
         <Button variant="outline" onClick={reset}>
           {t("serverErrorCta")}
