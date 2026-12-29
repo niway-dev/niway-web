@@ -7,6 +7,8 @@ paths:
   - apps/web/src/routes/__root.tsx
   - apps/web/src/router.tsx
   - apps/web/src/router.test.ts
+  - apps/web/src/server.ts
+  - apps/web/public/_headers
   - apps/web/src/components/home
   - apps/web/src/components/contact-form.tsx
   - apps/web/src/components/logo.tsx
@@ -45,6 +47,11 @@ instead.
 
 ## How it works
 
+- `src/server.ts` wraps Worker responses with security headers (`X-Content-Type-Options: nosniff`,
+  `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`, HSTS without `preload`) and
+  adds `Vary: Accept-Language, Cookie` on HTML; `public/_headers` applies the same security
+  headers to static assets plus `Cache-Control: public, max-age=31536000, immutable` on
+  `/assets/*` and `/fonts/*`.
 - `routes/index.tsx` only composes sections and defines `head`, reusing the locale
   from the root route's loader via `parentMatchPromise` and reading the copy from the
   `meta` namespace.
