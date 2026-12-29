@@ -11,7 +11,6 @@ export * from "./components/skeleton";
 export * from "./components/sonner";
 export * from "./components/table";
 export * from "./components/textarea";
-export * from "./components/test-component";
 export * from "./components/alert";
 export * from "./components/badge";
 export * from "./components/select";

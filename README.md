@@ -139,7 +139,7 @@ reasoning behind Neon Postgres + Drizzle + Resend.
 
 ## 🏗️ Tech Stack
 
-- **React 19** and **TanStack Start / Router / Query** for the web app
+- **React 19** and **TanStack Start / Router** for the web app
 - **Vite 8** with **Tailwind CSS v4** and **Base UI** components from `packages/web-ui`
 - **use-intl** for the Spanish/English messages in `packages/i18n`
 - **Drizzle ORM** over **Neon Postgres** for contact-form leads

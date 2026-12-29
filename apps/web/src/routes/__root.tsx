@@ -1,22 +1,14 @@
-import type { QueryClient } from "@tanstack/react-query";
-
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import type { ReactNode } from "react";
 
 import { I18nProvider, messages, useLocale } from "@niway-web/i18n";
 import { detectLocaleWeb, persistLocaleWeb } from "@niway-web/i18n/web";
-import { Toaster } from "@niway-web/web-ui";
 
 import { getInitialLocale } from "../i18n.functions";
 import appCss from "../index.css?url";
 
-export interface RouterAppContext {
-  queryClient: QueryClient;
-}
-
-export const Route = createRootRouteWithContext<RouterAppContext>()({
+export const Route = createRootRoute({
   loader: async () => ({ locale: await getInitialLocale() }),
   head: () => ({
     meta: [
@@ -204,9 +196,7 @@ function RootHtml({ children }: { children: ReactNode }) {
       </head>
       <body suppressHydrationWarning>
         <div className="min-h-svh">{children}</div>
-        <Toaster richColors />
         <TanStackRouterDevtools position="bottom-left" />
-        <ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
         <Scripts />
       </body>
     </html>

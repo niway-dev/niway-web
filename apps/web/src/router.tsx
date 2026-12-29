@@ -1,4 +1,3 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter, Link, useRouter } from "@tanstack/react-router";
 
 import { useTranslations } from "@niway-web/i18n";
@@ -52,27 +51,14 @@ function ServerErrorPage({ reset }: { reset?: () => void }) {
   );
 }
 
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
-      gcTime: 1000 * 60 * 10, // 10 minutes
-    },
-  },
-});
-
 export const getRouter = () => {
   const router = createTanStackRouter({
     routeTree,
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
-    context: { queryClient },
     defaultPendingComponent: PendingPage,
     defaultNotFoundComponent: NotFoundPage,
     defaultErrorComponent: ServerErrorPage,
-    Wrap: ({ children }) => (
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    ),
   });
   return router;
 };
