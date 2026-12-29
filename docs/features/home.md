@@ -44,8 +44,9 @@ instead.
 
 ## How it works
 
-- `routes/index.tsx` only composes sections and defines `head`, reading the locale
-  from its loader and the copy from the `meta` namespace.
+- `routes/index.tsx` only composes sections and defines `head`, reusing the locale
+  from the root route's loader via `parentMatchPromise` and reading the copy from the
+  `meta` namespace.
 - The root route resolves the locale server-side, mounts the document shell and
   `I18nProvider` through `shellComponent` (so default error, not-found and pending
   views stay inside `I18nProvider` even if a loader fails), preloads

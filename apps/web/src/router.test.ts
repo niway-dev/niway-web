@@ -93,4 +93,22 @@ describe("root error boundary i18n", () => {
     expect(html).toContain(messages.es.system.serverErrorText);
     expect(html).toContain(messages.es.system.serverErrorCta);
   });
+
+  it("reuses the root loader locale on the index route without calling getInitialLocale twice", async () => {
+    getInitialLocaleMock.mockResolvedValue("es");
+
+    const router = getRouter();
+    router.update({
+      ...router.options,
+      history: createMemoryHistory({ initialEntries: ["/"] }),
+      isServer: true,
+    });
+    await router.load();
+
+    const html = renderToStaticMarkup(createElement(RouterProvider, { router }));
+
+    expect(getInitialLocaleMock).toHaveBeenCalledTimes(1);
+    expect(html).toContain('<html lang="es">');
+    expect(html).toContain(`<title>${messages.es.meta.title}</title>`);
+  });
 });
