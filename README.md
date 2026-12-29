@@ -140,8 +140,10 @@ trigger tag workflows, so the release would cut but nothing would deploy.
 
 ### Contact form / leads (one-time setup)
 
-The landing's contact form stores submissions in a Neon Postgres database and
-notifies `contact@niway.dev` via Resend. Provision it once:
+The landing's contact form asks for an email, an idea and an optional sketch
+(stored as a PNG data URL in the `leads` table: `email`, nullable `idea`, nullable
+`sketch`, `locale`, `created_at`). It stores submissions in a Neon Postgres database
+and notifies `contact@niway.dev` via Resend. Provision it once:
 
 ```bash
 cd apps/web
@@ -151,17 +153,19 @@ bun run db:migrate        # apply it to the Neon database
 ```
 
 `apps/web/.env` is gitignored and read by both wrangler and drizzle-kit, so the
-same file covers local dev and migrations.
+same file covers local dev and migrations. No migrations folder is committed; run
+`db:generate` after changing `src/db/schema.ts`.
 
 The form is currently **off** behind the `contactForm` flag in
 `apps/web/src/features.ts` — the section renders a plain email CTA instead, and
-`submitLead` refuses to write. To turn it on: apply the migration above, set the
-Worker secrets (`wrangler secret put DATABASE_URL` and `RESEND_API_KEY`, or add
-them to the `production` environment and have `release-web.yml` push them), then
-flip the flag to `true` and release.
+`submitLead` refuses to write. Before flipping the flag to `true`: apply the
+migration above, set the Worker secrets (`wrangler secret put DATABASE_URL` and
+`RESEND_API_KEY`, or add them to the `production` environment and have
+`release-web.yml` push them), and add rate limiting or Cloudflare Turnstile to the
+public endpoint, which stores images and sends email. Then flip the flag and release.
 
-See `docs/contact-form-plan.md` for the reasoning behind Postgres + Drizzle +
-Resend over the alternatives.
+See `docs/features/home.md` for the form behaviour, provisioning checklist and the
+reasoning behind Neon Postgres + Drizzle + Resend.
 
 ## 📚 Documentation
 

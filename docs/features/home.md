@@ -1,13 +1,19 @@
 ---
 title: Home
-description: The niway.dev landing page — handmade paper shell, Rakoi comparison stage, layers, process, lab, about and contact.
+description: The niway.dev landing page — handmade paper shell, Rakoi comparison stage, layers, process, lab, about and lead form.
 lastVerified: 2026-12-28
 paths:
   - apps/web/src/routes/index.tsx
   - apps/web/src/routes/__root.tsx
   - apps/web/src/components/home
+  - apps/web/src/components/contact-form.tsx
   - apps/web/src/components/logo.tsx
   - apps/web/src/components/language-switcher.tsx
+  - apps/web/src/lead.schema.ts
+  - apps/web/src/lead.schema.test.ts
+  - apps/web/src/lead.server.ts
+  - apps/web/src/db/schema.ts
+  - apps/web/src/features.ts
   - apps/web/src/index.css
   - apps/web/vitest.config.ts
   - packages/web-ui/src/styles.css
@@ -27,6 +33,11 @@ and a contact sheet. It renders in Spanish and English from the same URL, chosen
 the existing locale cookie (or the request's `Accept-Language`, defaulting to `en`).
 Everything visible is in the server HTML, and the page is composed from one file per
 section under `apps/web/src/components/home/`.
+
+The contact sheet is lead intake, not a waitlist: with `features.contactForm` on it
+asks for an email, an idea and an optional sketch drawn on a small canvas. The form
+ships behind the flag; while it is off, the sheet shows the email CTA and address
+instead.
 
 ## How it works
 
@@ -58,6 +69,51 @@ section under `apps/web/src/components/home/`.
   pointer cancellation restores the pre-drag positions, and only the primary button
   starts a drag. `touch-action: pan-y` keeps vertical swipes scrolling the page. At
   820px and below the stage is 4:5.
+- The contact form is loaded with `lazy()` behind `features.contactForm`, so with the
+  flag off the form, sketchpad and zod are not in the entry bundle. The flag-off sheet
+  keeps the plain email CTA and address with no white column over the dotted paper;
+  with the flag on the right-hand column is white as in the design.
+- `components/home/sketchpad.tsx` is a canvas with black, pink and teal pens, undo,
+  clear/restore and an off-screen hint. Strokes are stored in CSS pixels and drawn at
+  device-pixel-ratio scale; a `ResizeObserver` rescales strokes when the width changes
+  and repaints when height changes (for example when validation errors stretch the
+  row), skipping zero-width measurements. A single tap draws a dot so a sketch is
+  never a blank image. `toPng()` exports a white background at CSS pixel size;
+  `reset()` clears strokes and the restore buffer. Without a 2D context the pad is
+  replaced by the "no pad" message.
+- `components/contact-form.tsx` client-validates email shape and that an idea or
+  drawing is present in plain TypeScript, using only the `SubmitLeadInput` type from
+  `lead.schema.ts`. Errors render under their field with `role="alert"` and focus moves
+  to the first invalid field. Submitting disables the button; success clears the
+  inputs and sketchpad, failure keeps the draft. The hidden `website` honeypot is
+  off-screen, `aria-hidden`, not tabbable and `autocomplete="off"`. Shared `Input` and
+  `Textarea` are overridden locally to 42px/white with 16px text on mobile so iOS does
+  not zoom on focus.
+- `lead.schema.ts` holds the zod schema used by the server and tests: trimmed email
+  (max 200), optional trimmed idea (max 4000), optional PNG data URL sketch (max
+  500,000 chars, real signature checked), locale, at least one of idea/sketch, and the
+  `website` honeypot.
+- `lead.server.ts` checks the flag, returns success without storing or emailing when
+  the honeypot is filled, inserts explicit columns (`website` never reaches the table,
+  empty idea becomes null) and returns only the row id. The Resend request attaches
+  the sketch as `sketch.png` with the raw base64 payload (no `data:` prefix); email is
+  best-effort, so a Resend failure still keeps the saved lead.
+- `db/schema.ts` defines `leads`: `id`, `email`, nullable `idea`, nullable text
+  `sketch`, `locale` and `created_at`.
+
+## Before turning the flag on
+
+- Create the `leads` table in Neon Postgres: copy `apps/web/.env.example` to
+  `apps/web/.env`, fill in `DATABASE_URL`, then from `apps/web` run
+  `bun run db:generate` and `bun run db:migrate`. No migrations folder is committed;
+  the table was never created, so there is no data to migrate.
+- Set `RESEND_API_KEY` as a Worker secret (`wrangler secret put RESEND_API_KEY`, or in
+  the `production` environment) and confirm the `leads@niway.dev` sender is verified.
+- Add rate limiting or Cloudflare Turnstile to `submitLead`. The endpoint is public
+  and stores up to 500,000 characters of base64 PNG per submission and triggers an
+  email; the honeypot only catches naive bots.
+- Flip `features.contactForm` to `true`, rebuild and release. `submitLead` refuses
+  writes while the flag is off.
 
 ## Decisions
 
@@ -69,13 +125,19 @@ section under `apps/web/src/components/home/`.
 - **The lead form stays behind the `contactForm` flag; while it is off the contact
   sheet shows the email button and address.** Why: the Neon `leads` table and Resend
   key are not provisioned, and a dead form loses leads. _Rejected:_ shipping the form
-  live before the backend exists. _Reopen when:_ the table and secrets exist.
-- **Planned, not yet implemented: the form will ask only for email, idea and sketch,
-  and `leads` will drop name, company, type, timeline and budget.** Why: the design
-  asks for these only, and the table was never created so there is nothing to migrate.
-  The current `ContactForm` and schema are unchanged on this branch; the form rewrite
-  and table trim land in step 3. _Rejected:_ keeping the old nine-field form.
-  _Reopen when:_ triage by email proves too slow.
+  live before the backend exists. _Reopen when:_ the table and secrets exist and
+  rate limiting or Turnstile is in place.
+- **The lead form asks only for email, an idea and an optional sketch; `leads` drops
+  name, company, type, timeline and budget.** Why: the design asks for these only, and
+  the table was never created so there is nothing to migrate. _Rejected:_ keeping the
+  nine-field form. _Reopen when:_ triage by email proves too slow.
+- **Leads go to Neon Postgres through Drizzle with a best-effort Resend email, not D1,
+  Google Sheets or mailto only.** Why: the landing advertises PostgreSQL and Neon is
+  already the database on Rakoi, so there is one engine and one set of Drizzle idioms;
+  D1 contradicted the pitch and was never provisioned, Sheets adds an external URL
+  and token outside the repo, and mailto leaves no queryable record. _Rejected:_
+  Cloudflare D1 (the original plan), Google Sheets, mailto-only. _Reopen when:_ Neon
+  becomes a cost or operations problem, or the stack moves off Postgres.
 - **The founder portrait frame is not rendered until there is a picture.** Why: the
   design holds a placeholder ("Foto o dibujo de Cristian") that must not reach
   production. _Rejected:_ shipping the placeholder frame. _Reopen when:_ the owner
@@ -88,9 +150,11 @@ section under `apps/web/src/components/home/`.
 
 - `features.contactForm` (`apps/web/src/features.ts`) is `false`: the contact sheet
   renders the mailto button (`accent` variant) and `contact@niway.dev`. When flipped
-  on, the same sheet renders the existing `<ContactForm />` unchanged.
-- The Rakoi comparison stage has no feature flag. The sketchpad form is still
-  planned and arrives in follow-up work on this feature.
+  on, the sheet lazy-loads the email + idea + optional sketch form; without a 2D
+  context its pad is replaced by the "no pad" message. `submitLead` refuses writes
+  unless the flag is on.
+- The Rakoi comparison stage has no feature flag. The contact form asks for email,
+  idea and optional sketch; the old nine-field form is gone.
 - The about section has no portrait frame while the picture is missing.
 
 ## Gotchas
@@ -108,3 +172,11 @@ section under `apps/web/src/components/home/`.
   cancel both the intro timer and the animation frame. A drag that ends on a full
   layer selects that view; a cancelled pointer restores the positions from before
   the drag.
+- The shared `Input` and `Textarea` set 12px text, which makes iOS zoom on focus.
+  Keep their overrides local to the contact form (42px high, white, 16px text below
+  821px) instead of changing the shared components.
+- The browser must import only the `SubmitLeadInput` type from `lead.schema.ts`;
+  importing a value from that module pulls zod into the client bundle.
+- The contact insert lists columns explicitly; `values(data)` would try to store the
+  `website` honeypot. The sketchpad canvas uses `touch-action: none` only on the
+  canvas, so the rest of the sheet scrolls normally.
