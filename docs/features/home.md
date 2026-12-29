@@ -92,17 +92,19 @@ instead.
   `lead.schema.ts` and the shared email check in `lead.email.ts`, which mirrors zod's
   `z.email()`. Errors render under their field with `role="alert"` and focus moves
   to the first invalid field. Submitting disables the button; success clears the
-  inputs and sketchpad, failure keeps the draft. The hidden `website` honeypot is
-  off-screen, `aria-hidden`, not tabbable and `autocomplete="off"`. Shared `Input` and
+  inputs and sketchpad, failure keeps the draft. The hidden `niwayRef` honeypot is
+  off-screen, `aria-hidden`, not tabbable and `autocomplete="off"` (named so browser
+  autofill does not populate it). Shared `Input` and
   `Textarea` are overridden locally to 42px/white with 16px text on mobile so iOS does
   not zoom on focus.
 - `lead.schema.ts` holds the zod schema used by the server and tests: trimmed email
   (max 200), optional trimmed idea (max 4000), optional PNG data URL sketch (max
   500,000 chars, real signature checked), locale, at least one of idea/sketch, and the
-  `website` honeypot.
-- `lead.functions.ts` checks the flag, returns success without storing or emailing when
-  the honeypot is filled, inserts explicit columns (`website` never reaches the table,
-  empty idea becomes null) and returns only the row id. The Resend request attaches
+  `niwayRef` honeypot.
+- `lead.functions.ts` checks the flag, logs a warning without personal data and
+  returns success without storing or emailing when the honeypot is filled, inserts
+  explicit columns (`niwayRef` never reaches the table, empty idea becomes null) and
+  returns only the row id. The Resend request attaches
   the sketch as `sketch.png` with the raw base64 payload (no `data:` prefix); email is
   best-effort, so a Resend failure still keeps the saved lead.
 - `db/schema.ts` defines `leads`: `id`, `email`, nullable `idea`, nullable text
@@ -190,5 +192,5 @@ instead.
 - The browser must import only the `SubmitLeadInput` type from `lead.schema.ts`;
   importing a value from that module pulls zod into the client bundle.
 - The contact insert lists columns explicitly; `values(data)` would try to store the
-  `website` honeypot. The sketchpad canvas uses `touch-action: none` only on the
+  `niwayRef` honeypot. The sketchpad canvas uses `touch-action: none` only on the
   canvas, so the rest of the sheet scrolls normally.

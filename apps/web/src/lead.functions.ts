@@ -26,8 +26,10 @@ export const submitLead = createServerFn({ method: "POST" })
       throw new Error("The contact form is currently disabled");
     }
 
-    // A filled honeypot is a bot: report success without storing or emailing.
-    if (data.website) {
+    // A filled honeypot is a bot: log without personal data and report success
+    // without storing or emailing.
+    if (data.niwayRef) {
+      console.warn("[lead] honeypot triggered");
       return { id: null };
     }
 

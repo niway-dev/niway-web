@@ -54,7 +54,7 @@ export function ContactForm() {
     if (status === "submitting") return;
 
     const form = event.currentTarget;
-    const website = String(new FormData(form).get("website") ?? "");
+    const niwayRef = String(new FormData(form).get("niwayRef") ?? "");
     const emailValue = email.trim();
     const ideaValue = idea.trim();
     const pad = sketchpadRef.current;
@@ -83,7 +83,7 @@ export function ContactForm() {
         idea: ideaValue || undefined,
         sketch,
         locale,
-        website,
+        niwayRef,
       };
       await submitLead({ data });
       setStatus("success");
@@ -207,7 +207,7 @@ export function ContactForm() {
         </p>
 
         <div aria-hidden="true" className="sr-only">
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          <input type="text" name="niwayRef" tabIndex={-1} autoComplete="off" />
         </div>
       </div>
     </form>
