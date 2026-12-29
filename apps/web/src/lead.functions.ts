@@ -27,7 +27,7 @@ export type SubmitLeadInput = z.infer<typeof submitLeadSchema>;
  * submission still counts as a success (there's a permanent record either way).
  */
 export const submitLead = createServerFn({ method: "POST" })
-  .inputValidator(submitLeadSchema)
+  .validator(submitLeadSchema)
   .handler(async ({ data }) => {
     // The form is only hidden in the UI when the flag is off — the server
     // function stays reachable, so refuse here too rather than writing to a

@@ -455,12 +455,13 @@ Sí, sin problema. Envíanos el tuyo o te mandamos el nuestro.
 - Secundario: `Agenda una llamada`
 
 **Datos de contacto:**
-| | |
-|---|---|
-| Email | contacto@niway.dev |
-| LinkedIn | linkedin.com/company/niway |
-| Base | Lima, Perú · Trabajo remoto |
-| Respuesta | Menos de 24 horas hábiles |
+
+|           |                             |
+| --------- | --------------------------- |
+| Email     | contacto@niway.dev          |
+| LinkedIn  | linkedin.com/company/niway  |
+| Base      | Lima, Perú · Trabajo remoto |
+| Respuesta | Menos de 24 horas hábiles   |
 
 ---
 
@@ -582,14 +583,15 @@ desarrollo de software Perú · desarrollo de producto digital Lima · equipo de
 > From first sketch to production
 
 **Service cards:**
-| ES | EN |
-|---|---|
-| Aplicaciones web | Web applications |
-| Aplicaciones móviles | Mobile applications |
-| Backend y APIs | Backend & APIs |
-| Infraestructura y edge | Infrastructure & edge |
-| Escritorio y herramientas internas | Desktop & internal tools |
-| Refuerzo de equipo y consultoría | Team augmentation & consulting |
+
+| ES                                 | EN                             |
+| ---------------------------------- | ------------------------------ |
+| Aplicaciones web                   | Web applications               |
+| Aplicaciones móviles               | Mobile applications            |
+| Backend y APIs                     | Backend & APIs                 |
+| Infraestructura y edge             | Infrastructure & edge          |
+| Escritorio y herramientas internas | Desktop & internal tools       |
+| Refuerzo de equipo y consultoría   | Team augmentation & consulting |
 
 **Stack H2:**
 
@@ -612,11 +614,12 @@ desarrollo de software Perú · desarrollo de producto digital Lima · equipo de
 > Tell us what you want to build. We'll tell you honestly whether we're the right team, what we'd do differently, and what it would cost. No pitch, no pressure.
 
 **CTA buttons:**
-| ES | EN |
-|---|---|
+
+| ES                    | EN                         |
+| --------------------- | -------------------------- |
 | Cuéntanos tu proyecto | Tell us about your project |
-| Cómo trabajamos | How we work |
-| Agenda una llamada | Book a call |
+| Cómo trabajamos       | How we work                |
+| Agenda una llamada    | Book a call                |
 
 ---
 
