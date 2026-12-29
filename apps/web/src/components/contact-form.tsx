@@ -4,7 +4,7 @@ import { Button, Input, Label, Textarea } from "@niway-web/web-ui";
 
 import type { SubmitLeadInput } from "../lead.schema";
 import { isValidLeadEmail } from "../lead.email";
-import { submitLead } from "../lead.server";
+import { submitLead } from "../lead.functions";
 import { Sketchpad, type SketchpadHandle } from "./home/sketchpad";
 
 const CONTACT_EMAIL = "contact@niway.dev";

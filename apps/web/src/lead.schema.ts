@@ -31,7 +31,7 @@ function buildSubmitLeadSchema() {
     });
 }
 
-// TanStack Start strips `.inputValidator(...)` on the client and leaves a
+// TanStack Start strips `.validator(...)` on the client and leaves a
 // side-effect import of this module. Marking the factory call pure lets the
 // client build drop zod while the server still runs the schema.
 export const submitLeadSchema = /* @__PURE__ */ buildSubmitLeadSchema();

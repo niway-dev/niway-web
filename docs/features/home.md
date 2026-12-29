@@ -12,7 +12,7 @@ paths:
   - apps/web/src/lead.schema.ts
   - apps/web/src/lead.email.ts
   - apps/web/src/lead.schema.test.ts
-  - apps/web/src/lead.server.ts
+  - apps/web/src/lead.functions.ts
   - apps/web/src/db/schema.ts
   - apps/web/src/features.ts
   - apps/web/src/index.css
@@ -95,7 +95,7 @@ instead.
   (max 200), optional trimmed idea (max 4000), optional PNG data URL sketch (max
   500,000 chars, real signature checked), locale, at least one of idea/sketch, and the
   `website` honeypot.
-- `lead.server.ts` checks the flag, returns success without storing or emailing when
+- `lead.functions.ts` checks the flag, returns success without storing or emailing when
   the honeypot is filled, inserts explicit columns (`website` never reaches the table,
   empty idea becomes null) and returns only the row id. The Resend request attaches
   the sketch as `sketch.png` with the raw base64 payload (no `data:` prefix); email is

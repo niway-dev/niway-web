@@ -10,7 +10,7 @@ import { HomeHero } from "../components/home/hero";
 import { LabSection } from "../components/home/lab";
 import { LayersSection } from "../components/home/layers";
 import { ProcessSection } from "../components/home/process";
-import { getInitialLocale } from "../i18n.server";
+import { getInitialLocale } from "../i18n.functions";
 
 export const Route = createFileRoute("/")({
   loader: async () => ({ locale: await getInitialLocale() }),

@@ -52,11 +52,7 @@ import { I18nProvider, messages } from "@niway-web/i18n";
 import { detectLocaleFromRequest, persistLocaleWeb } from "@niway-web/i18n/web";
 
 // in the root route: resolve `locale` (SSR) via detectLocaleFromRequest(request)
-<I18nProvider
-  initialLocale={locale}
-  messagesByLocale={messages}
-  onLocaleChange={persistLocaleWeb}
->
+<I18nProvider initialLocale={locale} messagesByLocale={messages} onLocaleChange={persistLocaleWeb}>
   {children}
 </I18nProvider>;
 ```
