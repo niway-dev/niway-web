@@ -37,6 +37,7 @@ interface DragState {
   moved: boolean;
   pointerId: number;
   viewBefore: StageView;
+  interruptedTarget: { a: number; b: number } | null;
 }
 
 const TAB_STYLES = {
@@ -103,6 +104,7 @@ export function Stage() {
   const dragRef = useRef<DragState | null>(null);
   const waitRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+  const animationTargetRef = useRef<{ a: number; b: number } | null>(null);
 
   const clearIntroTimer = useCallback(() => {
     if (waitRef.current !== null) {
@@ -116,6 +118,7 @@ export function Stage() {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
+    animationTargetRef.current = null;
   }, []);
 
   const applyPositions = useCallback((nextA: number, nextB: number) => {
@@ -139,8 +142,8 @@ export function Stage() {
 
     const inputA = inputARef.current;
     const inputB = inputBRef.current;
-    if (inputA && inputA !== document.activeElement) inputA.value = String(a);
-    if (inputB && inputB !== document.activeElement) inputB.value = String(b);
+    if (inputA) inputA.value = String(a);
+    if (inputB) inputB.value = String(b);
   }, []);
 
   const glide = useCallback(
@@ -154,12 +157,16 @@ export function Stage() {
       const startA = aRef.current;
       const startB = bRef.current;
       const startedAt = performance.now();
+      animationTargetRef.current = { a: targetA, b: targetB };
       const step = (now: number) => {
         const progress = Math.min(1, Math.max(0, (now - startedAt) / duration));
         const eased = 1 - Math.pow(1 - progress, 4);
         applyPositions(startA + (targetA - startA) * eased, startB + (targetB - startB) * eased);
         if (progress < 1) rafRef.current = requestAnimationFrame(step);
-        else rafRef.current = null;
+        else {
+          rafRef.current = null;
+          animationTargetRef.current = null;
+        }
       };
       rafRef.current = requestAnimationFrame(step);
     },
@@ -174,6 +181,8 @@ export function Stage() {
     if (prefersReducedMotion()) {
       return () => {
         window.removeEventListener("resize", handleResize);
+        clearIntroTimer();
+        cancelAnimation();
       };
     }
 
@@ -190,33 +199,29 @@ export function Stage() {
     };
   }, [applyPositions, cancelAnimation, clearIntroTimer, glide]);
 
-  const grab = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>, which: Knob) => {
-      if (event.button !== 0) return;
-      cancelAnimation();
-      clearIntroTimer();
-      if (event.currentTarget.setPointerCapture) {
-        try {
-          event.currentTarget.setPointerCapture(event.pointerId);
-        } catch {
-          // Pointer capture can fail if the pointer already ended.
-        }
+  const grab = useCallback((event: ReactPointerEvent<HTMLDivElement>, which: Knob) => {
+    if (event.button !== 0 || !event.isPrimary || dragRef.current) return;
+    if (event.currentTarget.setPointerCapture) {
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Pointer capture can fail if the pointer already ended.
       }
-      const stage = stageRef.current;
-      if (!stage) return;
-      dragRef.current = {
-        startX: event.clientX,
-        startA: aRef.current,
-        startB: bRef.current,
-        which,
-        width: Math.max(1, stage.getBoundingClientRect().width),
-        moved: false,
-        pointerId: event.pointerId,
-        viewBefore: viewRef.current,
-      };
-    },
-    [cancelAnimation, clearIntroTimer],
-  );
+    }
+    const stage = stageRef.current;
+    if (!stage) return;
+    dragRef.current = {
+      startX: event.clientX,
+      startA: aRef.current,
+      startB: bRef.current,
+      which,
+      width: Math.max(1, stage.getBoundingClientRect().width),
+      moved: false,
+      pointerId: event.pointerId,
+      viewBefore: viewRef.current,
+      interruptedTarget: null,
+    };
+  }, []);
 
   const handleDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -253,11 +258,16 @@ export function Stage() {
   const handleMove = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       const drag = dragRef.current;
-      if (!drag) return;
+      if (!drag || event.pointerId !== drag.pointerId) return;
       const dxPixels = event.clientX - drag.startX;
       if (!drag.moved) {
         if (Math.abs(dxPixels) < DRAG_THRESHOLD_PX) return;
         drag.moved = true;
+        drag.interruptedTarget = rafRef.current !== null ? animationTargetRef.current : null;
+        cancelAnimation();
+        clearIntroTimer();
+        drag.startA = aRef.current;
+        drag.startB = bRef.current;
         if (!drag.which) drag.which = dxPixels < 0 ? "a" : "b";
         if (viewRef.current !== "all") setView("all");
       }
@@ -270,7 +280,7 @@ export function Stage() {
         applyPositions(Math.min(value, drag.startA), value);
       }
     },
-    [applyPositions, setView],
+    [applyPositions, cancelAnimation, clearIntroTimer, setView],
   );
 
   const releaseCapture = useCallback(
@@ -290,8 +300,8 @@ export function Stage() {
   const handleUp = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       const drag = dragRef.current;
+      if (!drag || event.pointerId !== drag.pointerId) return;
       dragRef.current = null;
-      if (!drag) return;
       releaseCapture(event, drag.pointerId);
       if (!drag.moved) return;
 
@@ -308,13 +318,16 @@ export function Stage() {
   const handleCancel = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
       const drag = dragRef.current;
+      if (!drag || event.pointerId !== drag.pointerId) return;
       dragRef.current = null;
-      if (!drag) return;
       releaseCapture(event, drag.pointerId);
+      if (!drag.moved) return;
       applyPositions(drag.startA, drag.startB);
       setView(drag.viewBefore);
+      const interrupted = drag.interruptedTarget;
+      if (interrupted) glide(interrupted.a, interrupted.b, SNAP_DURATION_MS);
     },
-    [applyPositions, releaseCapture, setView],
+    [applyPositions, glide, releaseCapture, setView],
   );
 
   const handleInputA = useCallback(
