@@ -3,7 +3,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { I18nProvider, messages, useLocale } from "@niway-web/i18n";
 import { detectLocaleWeb, persistLocaleWeb } from "@niway-web/i18n/web";
@@ -177,11 +177,6 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function RootHtml({ children }: { children: ReactNode }) {
   const locale = useLocale();
-  const [isReady, setIsReady] = useState(false);
-
-  useEffect(() => {
-    setIsReady(true);
-  }, []);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -190,11 +185,6 @@ function RootHtml({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body suppressHydrationWarning>
-        {!isReady && (
-          <div className="fixed inset-0 z-9999 flex items-center justify-center bg-background">
-            <span className="font-heading text-2xl tracking-tight text-brand-pink">Niway</span>
-          </div>
-        )}
         <div className="min-h-svh">{children}</div>
         <Toaster richColors />
         <TanStackRouterDevtools position="bottom-left" />
