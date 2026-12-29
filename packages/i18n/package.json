@@ -40,14 +40,14 @@
     "lint:fix": "oxlint --fix src"
   },
   "dependencies": {
-    "use-intl": "^4.14.1"
+    "use-intl": "^4.16.2"
   },
   "devDependencies": {
-    "@types/node": "^22.14.1",
-    "@types/react": "^19.2.7",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
     "tsdown": "^0.22.14",
     "typescript": "^5",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "peerDependencies": {
     "react": "^19"
