@@ -5,6 +5,8 @@ lastVerified: 2026-12-28
 paths:
   - apps/web/src/routes/index.tsx
   - apps/web/src/routes/__root.tsx
+  - apps/web/src/router.tsx
+  - apps/web/src/router.test.ts
   - apps/web/src/components/home
   - apps/web/src/components/contact-form.tsx
   - apps/web/src/components/logo.tsx
@@ -44,8 +46,11 @@ instead.
 
 - `routes/index.tsx` only composes sections and defines `head`, reading the locale
   from its loader and the copy from the `meta` namespace.
-- The root route resolves the locale server-side, preloads `/fonts/excalifont.woff2`
-  with `crossOrigin="anonymous"`, and loads Geist / Geist Mono from Google Fonts.
+- The root route resolves the locale server-side, mounts the document shell and
+  `I18nProvider` through `shellComponent` (so default error, not-found and pending
+  views stay inside `I18nProvider` even if a loader fails), preloads
+  `/fonts/excalifont.woff2` with `crossOrigin="anonymous"`, and loads Geist / Geist
+  Mono from Google Fonts.
 - `packages/web-ui/src/styles.css` holds the desk tokens (`#E6E6E6` background,
   `#1E1E1E` foreground, `#55555A` muted), the font stacks and the 400 heading weight.
 - `apps/web/src/index.css` defines the named paper, slab, dark-slab and tear styles,

@@ -1,12 +1,12 @@
 import type { QueryClient } from "@tanstack/react-query";
 
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-import { I18nProvider, messages } from "@niway-web/i18n";
-import { persistLocaleWeb } from "@niway-web/i18n/web";
+import { I18nProvider, messages, useLocale } from "@niway-web/i18n";
+import { detectLocaleWeb, persistLocaleWeb } from "@niway-web/i18n/web";
 import { Toaster } from "@niway-web/web-ui";
 
 import { getInitialLocale } from "../i18n.functions";
@@ -145,7 +145,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
     ],
   }),
 
-  component: RootDocument,
+  shellComponent: RootDocument,
 });
 
 // Critical inline styles to prevent flash of unstyled content
@@ -158,8 +158,25 @@ const criticalStyles = `
   }
 `;
 
-function RootDocument() {
-  const { locale } = Route.useLoaderData();
+function RootDocument({ children }: { children: ReactNode }) {
+  const loaderLocale = Route.useMatch({
+    select: (match) => (match.status === "error" ? undefined : match.loaderData?.locale),
+  });
+  const initialLocale = loaderLocale ?? detectLocaleWeb();
+
+  return (
+    <I18nProvider
+      initialLocale={initialLocale}
+      messagesByLocale={messages}
+      onLocaleChange={persistLocaleWeb}
+    >
+      <RootHtml>{children}</RootHtml>
+    </I18nProvider>
+  );
+}
+
+function RootHtml({ children }: { children: ReactNode }) {
+  const locale = useLocale();
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -178,17 +195,8 @@ function RootDocument() {
             <span className="font-heading text-2xl tracking-tight text-brand-pink">Niway</span>
           </div>
         )}
-
-        <I18nProvider
-          initialLocale={locale}
-          messagesByLocale={messages}
-          onLocaleChange={persistLocaleWeb}
-        >
-          <div className="min-h-svh">
-            <Outlet />
-          </div>
-          <Toaster richColors />
-        </I18nProvider>
+        <div className="min-h-svh">{children}</div>
+        <Toaster richColors />
         <TanStackRouterDevtools position="bottom-left" />
         <ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
         <Scripts />

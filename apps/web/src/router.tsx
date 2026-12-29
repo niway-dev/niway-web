@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRouter as createTanStackRouter, Link } from "@tanstack/react-router";
+import { createRouter as createTanStackRouter, Link, useRouter } from "@tanstack/react-router";
 
 import { useTranslations } from "@niway-web/i18n";
 import { Button } from "@niway-web/web-ui";
@@ -30,14 +30,21 @@ function NotFoundPage() {
   );
 }
 
-function ServerErrorPage({ reset }: { reset: () => void }) {
+function ServerErrorPage({ reset }: { reset?: () => void }) {
   const t = useTranslations("system");
+  const router = useRouter();
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md space-y-4 text-center">
         <h1 className="font-heading text-4xl">{t("serverErrorTitle")}</h1>
         <p className="text-muted-foreground">{t("serverErrorText")}</p>
-        <Button variant="outline" onClick={reset}>
+        <Button
+          variant="outline"
+          onClick={() => {
+            reset?.();
+            void router.invalidate().catch(() => {});
+          }}
+        >
           {t("serverErrorCta")}
         </Button>
       </div>

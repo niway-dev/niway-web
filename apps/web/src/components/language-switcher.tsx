@@ -17,7 +17,9 @@ export function LanguageSwitcher() {
     setLocale(next);
     // `sync` waits for the loaders before recomputing head, so the title and
     // description switch with the visible copy.
-    void router.invalidate({ sync: true });
+    void router.invalidate({ sync: true }).catch((error: unknown) => {
+      console.error("[i18n] locale revalidation failed:", error);
+    });
   }
 
   return (
