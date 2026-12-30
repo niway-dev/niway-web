@@ -1,7 +1,7 @@
 ---
 title: Home
 description: The niway.dev landing page — handmade paper shell, Rakoi comparison stage, layers, process, lab, about and lead form.
-lastVerified: 2026-12-28
+lastVerified: 2026-12-29
 paths:
   - apps/web/src/routes/index.tsx
   - apps/web/src/routes/__root.tsx
@@ -53,8 +53,9 @@ instead.
   headers to static assets plus `Cache-Control: public, max-age=31536000, immutable` on
   `/assets/*` (hashed names) and one week on `/fonts/*` (stable names).
 - `routes/index.tsx` only composes sections and defines `head`, reusing the locale
-  from the root route's loader via `parentMatchPromise` and reading the copy from the
-  `meta` namespace.
+  from the root route's loader via `parentMatchPromise`, reading the copy from the
+  `meta` namespace, and emitting the `Organization` JSON-LD script (scoped to `/` so
+  404 pages do not carry it).
 - The root route resolves the locale server-side, mounts the document shell and
   `I18nProvider` through `shellComponent` (so default error, not-found and pending
   views stay inside `I18nProvider` even if a loader fails), and preloads the

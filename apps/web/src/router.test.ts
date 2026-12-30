@@ -106,4 +106,59 @@ describe("root error boundary i18n", () => {
     expect(html).toContain('<html lang="es">');
     expect(html).toContain(`<title>${messages.es.meta.title}</title>`);
   });
+
+  it("emits valid Organization JSON-LD on the home route only and omits it on 404 routes", async () => {
+    getInitialLocaleMock.mockResolvedValue("en");
+
+    const homeRouter = getRouter();
+    homeRouter.update({
+      ...homeRouter.options,
+      history: createMemoryHistory({ initialEntries: ["/"] }),
+      isServer: true,
+    });
+    await homeRouter.load();
+
+    const homeHtml = renderToStaticMarkup(createElement(RouterProvider, { router: homeRouter }));
+    const headMatch = homeHtml.match(/<head>([\s\S]*?)<\/head>/);
+    expect(headMatch).not.toBeNull();
+
+    const jsonLdMatches = [
+      ...(headMatch?.[1] ?? "").matchAll(
+        /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+      ),
+    ];
+    expect(jsonLdMatches).toHaveLength(1);
+
+    const parsed = JSON.parse(jsonLdMatches[0]![1]!) as Record<string, unknown>;
+    expect(parsed).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Niway",
+      legalName: "Niway S.A.C.",
+      url: "https://niway.dev/",
+      logo: "https://niway.dev/brand/niway-mark-color.png",
+      email: "contact@niway.dev",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lima",
+        addressCountry: "PE",
+      },
+      sameAs: ["https://www.linkedin.com/company/106864455", "https://github.com/niway-dev"],
+    });
+    expect(parsed).not.toHaveProperty("founder");
+    expect(parsed).not.toHaveProperty("founders");
+
+    const notFoundRouter = getRouter();
+    notFoundRouter.update({
+      ...notFoundRouter.options,
+      history: createMemoryHistory({ initialEntries: ["/nope"] }),
+      isServer: true,
+    });
+    await notFoundRouter.load();
+
+    const notFoundHtml = renderToStaticMarkup(
+      createElement(RouterProvider, { router: notFoundRouter }),
+    );
+    expect(notFoundHtml).not.toContain("application/ld+json");
+  });
 });
