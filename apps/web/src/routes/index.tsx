@@ -11,6 +11,22 @@ import { LabSection } from "../components/home/lab";
 import { LayersSection } from "../components/home/layers";
 import { ProcessSection } from "../components/home/process";
 
+const ORGANIZATION_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Niway",
+  legalName: "Niway S.A.C.",
+  url: "https://niway.dev/",
+  logo: "https://niway.dev/brand/niway-mark-color.png",
+  email: "contact@niway.dev",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Lima",
+    addressCountry: "PE",
+  },
+  sameAs: ["https://www.linkedin.com/company/106864455", "https://github.com/niway-dev"],
+}).replace(/</g, "\\u003c");
+
 export const Route = createFileRoute("/")({
   loader: async ({ parentMatchPromise }) => {
     const parent = await parentMatchPromise;
@@ -40,6 +56,12 @@ export const Route = createFileRoute("/")({
         { name: "twitter:title", content: meta.title },
         { name: "twitter:description", content: meta.description },
         { name: "twitter:image:alt", content: meta.imageAlt },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: ORGANIZATION_JSON_LD,
+        },
       ],
     };
   },
