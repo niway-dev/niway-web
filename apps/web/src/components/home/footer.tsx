@@ -3,8 +3,9 @@ import { useTranslations } from "@niway-web/i18n";
 import { NiwayLogo } from "../logo";
 import { ArrowUpRightIcon } from "./icons";
 
-export function SiteFooter() {
+export function SiteFooter({ year }: { year: number }) {
   const t = useTranslations("footer");
+  const tSystem = useTranslations("system");
 
   return (
     <footer className="border-t border-[#C6C6C6] shadow-[inset_0_1px_0_#FFFFFF]">
@@ -23,6 +24,7 @@ export function SiteFooter() {
           >
             {t("linkedin")}
             <ArrowUpRightIcon />
+            <span className="sr-only"> {tSystem("opensInNewTab")}</span>
           </a>
           <a
             href={`mailto:${t("email")}`}
@@ -30,7 +32,7 @@ export function SiteFooter() {
           >
             {t("email")}
           </a>
-          <span>{t("copyright", { year: new Date().getFullYear() })}</span>
+          <span>{t("copyright", { year })}</span>
         </div>
       </div>
     </footer>

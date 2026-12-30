@@ -22,10 +22,6 @@ vi.mock("@tanstack/react-router-devtools", () => ({
   TanStackRouterDevtools: () => null,
 }));
 
-vi.mock("@tanstack/react-query-devtools", () => ({
-  ReactQueryDevtools: () => null,
-}));
-
 vi.mock("@niway-web/web-ui", () => ({
   Button: ({
     children,
@@ -35,7 +31,6 @@ vi.mock("@niway-web/web-ui", () => ({
     onClick?: () => void;
     variant?: string;
   }) => createElement("button", { type: "button", onClick }, children),
-  Toaster: () => null,
   buttonVariants: () => "",
   cn: (...classes: Array<string | undefined | false>) => classes.filter(Boolean).join(" "),
 }));

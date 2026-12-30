@@ -4,7 +4,7 @@ import { useLocale, useSetLocale, useTranslations, type Locale } from "@niway-we
 const LOCALES: Locale[] = ["en", "es"];
 
 const ITEM_CLASS =
-  "px-2 py-2.5 font-heading text-[18px] underline-offset-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "px-2 py-2.5 font-heading text-[18px] underline-offset-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E]";
 
 export function LanguageSwitcher() {
   const locale = useLocale();
@@ -29,6 +29,7 @@ export function LanguageSwitcher() {
           key={code}
           type="button"
           lang={code}
+          aria-label={`${code.toUpperCase()} – ${t(code)}`}
           aria-pressed={code === locale}
           onClick={() => handleChange(code)}
           className={

@@ -50,11 +50,12 @@ const ROW_CLASS =
 
 export function LabSection() {
   const t = useTranslations("lab");
+  const tSystem = useTranslations("system");
 
   return (
     <section
       id="lab"
-      className="scroll-mt-[60px] px-[clamp(16px,3vw,32px)] py-[clamp(24px,3vw,40px)]"
+      className="scroll-mt-[76px] px-[clamp(16px,3vw,32px)] py-[clamp(24px,3vw,40px)] [@media(max-width:820px)]:scroll-mt-[136px]"
     >
       <div className="slab-dark mx-auto box-border max-w-[1240px] rounded-[18px] px-[clamp(32px,5vw,72px)] py-[clamp(32px,5vw,72px)] text-[#F4F4F6]">
         <h2 className="text-[clamp(38px,4.6vw,62px)] leading-[1.1] tracking-[-0.01em]">
@@ -80,7 +81,14 @@ export function LabSection() {
               </span>
               <span className="flex-[0_0_auto] text-base font-medium text-[#5FE3D8] underline underline-offset-[5px]">
                 {t(link)}
-                {external ? <ArrowUpRightIcon /> : <ArrowUpIcon />}
+                {external ? (
+                  <>
+                    <ArrowUpRightIcon />
+                    <span className="sr-only"> {tSystem("opensInNewTab")}</span>
+                  </>
+                ) : (
+                  <ArrowUpIcon />
+                )}
               </span>
             </a>
           ))}

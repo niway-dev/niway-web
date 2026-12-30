@@ -355,8 +355,9 @@ export const Sketchpad = forwardRef<SketchpadHandle>(function Sketchpad(_props, 
         <div className="ml-auto flex flex-wrap justify-end gap-1">
           <button
             type="button"
+            disabled={!hasStrokes}
             onClick={undo}
-            className="h-11 cursor-pointer border-0 bg-white px-2 py-0 font-heading text-[19px] leading-[1.55] text-[#1E1E1E] underline underline-offset-[5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E]"
+            className="h-11 cursor-pointer border-0 bg-white px-2 py-0 font-heading text-[19px] leading-[1.55] text-[#1E1E1E] underline underline-offset-[5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t("undo")}
           </button>
@@ -371,8 +372,9 @@ export const Sketchpad = forwardRef<SketchpadHandle>(function Sketchpad(_props, 
           ) : (
             <button
               type="button"
+              disabled={!hasStrokes}
               onClick={clear}
-              className="h-11 cursor-pointer border-0 bg-white px-2 py-0 font-heading text-[19px] leading-[1.55] text-[#1E1E1E] underline underline-offset-[5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E]"
+              className="h-11 cursor-pointer border-0 bg-white px-2 py-0 font-heading text-[19px] leading-[1.55] text-[#1E1E1E] underline underline-offset-[5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E1E1E] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("clear")}
             </button>

@@ -18,7 +18,7 @@
   "type": "module",
   "scripts": {
     "prepare": "husky",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "format": "oxfmt --write .",
     "format:tracked": "git ls-files | grep -E '\\.(ts|tsx|js|jsx|json|jsonc|md|mdx)$' | xargs oxfmt --write",
     "format:check": "git ls-files | grep -E '\\.(ts|tsx|js|jsx|json|jsonc|md|mdx)$' | xargs oxfmt --check",
@@ -29,12 +29,7 @@
     "test": "turbo run test",
     "dev:web": "turbo run dev -F web"
   },
-  "dependencies": {
-    "dotenv": "catalog:",
-    "zod": "catalog:"
-  },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260702.1",
     "@types/bun": "catalog:",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
@@ -45,7 +40,7 @@
   },
   "lint-staged": {
     "*": [
-      "oxlint --no-error-on-unmatched-pattern",
+      "oxlint --deny-warnings --no-error-on-unmatched-pattern",
       "oxfmt --write"
     ]
   },

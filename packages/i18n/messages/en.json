@@ -1,6 +1,7 @@
 {
   "nav": {
     "label": "Main",
+    "skipToContent": "Skip to main content",
     "services": "Services",
     "process": "Process",
     "lab": "Lab",
@@ -138,7 +139,8 @@
     "serverErrorTitle": "We burned something.",
     "serverErrorText": "Something went wrong on our side. We're already looking into it.",
     "serverErrorCta": "Try again",
-    "loading": "Lighting up…"
+    "loading": "Lighting up…",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "meta": {
     "title": "Niway — Independent Software Design & Development Studio",

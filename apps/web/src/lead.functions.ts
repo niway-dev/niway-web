@@ -10,6 +10,7 @@ import { submitLeadSchema, type SubmitLeadInput } from "./lead.schema";
 const CONTACT_EMAIL = "contact@niway.dev";
 const SKETCH_PREFIX = "data:image/png;base64,";
 const RATE_LIMIT_PERIOD_SECONDS = 60;
+const RESEND_TIMEOUT_MS = 10_000;
 
 export type { SubmitLeadInput };
 
@@ -91,6 +92,7 @@ async function notifyByEmail(data: SubmitLeadInput) {
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
       "Content-Type": "application/json",

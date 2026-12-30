@@ -1,10 +1,10 @@
-# @interviews-tool/web-ui
+# @niway-web/web-ui
 
-Shared UI component library for the interviews-tool monorepo.
+Shared UI component library for the `niway-web` monorepo, built on Base UI and Tailwind CSS v4.
 
 ## Installation
 
-This package is part of the monorepo workspace. Install dependencies:
+This package is part of the monorepo workspace. Install dependencies from the repository root:
 
 ```bash
 bun install
@@ -21,74 +21,41 @@ bun run build
 Watch mode for development:
 
 ```bash
-bun run dev
+bun run build:watch
 ```
 
-The build process uses Vite to:
+Type-check:
 
-- Bundle and optimize components
-- Generate TypeScript declarations
-- Inject CSS automatically
-- Create source maps
+```bash
+bun run check-types
+```
 
 ### Adding Components with shadcn/ui
 
-This package uses shadcn/ui for component management. To add new components:
-
 ```bash
-# From the package directory
 cd packages/web-ui
-npx shadcn@latest add button
-
-# Or use --cwd flag from root
-npx shadcn@latest add button --cwd packages/web-ui
+bunx shadcn@latest add button
 ```
 
-Components will be added to `src/components/` and should be exported from `src/index.ts`.
+Components live in `src/components/` and are re-exported from `src/index.ts`.
 
 ## Usage
 
 ### Import Components
 
 ```tsx
-import { Button, Card, TestComponent } from "@interviews-tool/web-ui";
+import { Button, Input, Textarea } from "@niway-web/web-ui";
 ```
 
 ### Import Styles
 
-```tsx
-import "@interviews-tool/web-ui/styles.css";
+```css
+@import "@niway-web/web-ui/styles.css";
 ```
-
-### Test Component
-
-A simple test component is included to verify the setup:
-
-```tsx
-import { TestComponent } from "@interviews-tool/web-ui";
-
-function App() {
-  return <TestComponent />;
-}
-```
-
-## Components
-
-- Button
-- Card
-- Checkbox
-- DropdownMenu
-- Input
-- Label
-- Skeleton
-- Sonner (Toaster)
-- Table
-- Textarea
-- TestComponent
 
 ## Build Output
 
-- `dist/index.es.js` - Bundled ES module
-- `dist/index.d.ts` - TypeScript declarations
-- `dist/index.css` - Compiled Tailwind CSS
+- `dist/index.es.js` — Bundled ES module
+- `dist/index.d.ts` — TypeScript declarations
+- `dist/index.css` — Compiled Tailwind CSS
 - Source maps are included for debugging

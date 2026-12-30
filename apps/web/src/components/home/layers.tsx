@@ -136,7 +136,7 @@ export function LayersSection() {
   return (
     <section
       id="capas"
-      className="mx-auto box-border max-w-[1304px] scroll-mt-[60px] px-8 pt-[clamp(88px,10vw,150px)] pb-[clamp(64px,7vw,104px)]"
+      className="mx-auto box-border max-w-[1304px] scroll-mt-[76px] px-8 pt-[clamp(88px,10vw,150px)] pb-[clamp(64px,7vw,104px)] [@media(max-width:820px)]:scroll-mt-[136px]"
     >
       <div className="flex flex-wrap items-center gap-x-[72px] gap-y-12">
         <div

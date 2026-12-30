@@ -1,22 +1,14 @@
-import type { QueryClient } from "@tanstack/react-query";
-
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { I18nProvider, messages, useLocale } from "@niway-web/i18n";
 import { detectLocaleWeb, persistLocaleWeb } from "@niway-web/i18n/web";
-import { Toaster } from "@niway-web/web-ui";
 
 import { getInitialLocale } from "../i18n.functions";
 import appCss from "../index.css?url";
 
-export interface RouterAppContext {
-  queryClient: QueryClient;
-}
-
-export const Route = createRootRouteWithContext<RouterAppContext>()({
+export const Route = createRootRoute({
   loader: async () => ({ locale: await getInitialLocale() }),
   head: () => ({
     meta: [
@@ -34,6 +26,14 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         name: "description",
         content:
           "Work directly with senior engineers in Lima, Peru. Niway designs and builds web, mobile, and desktop software from first sketch to launch.",
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:site_name",
+        content: "Niway",
       },
       {
         property: "og:title",
@@ -78,6 +78,10 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         content: "https://niway.dev/og-image.png",
       },
       {
+        name: "twitter:image:alt",
+        content: "Niway — Every product starts with a sketch.",
+      },
+      {
         name: "theme-color",
         content: "#E6E6E6",
       },
@@ -119,21 +123,15 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         href: "/site.webmanifest",
       },
       {
-        rel: "preconnect",
-        href: "https://fonts.googleapis.com",
-      },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
+        rel: "preload",
+        href: "/fonts/excalifont.woff2",
+        as: "font",
+        type: "font/woff2",
         crossOrigin: "anonymous",
       },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700;800&display=swap",
-      },
-      {
         rel: "preload",
-        href: "/fonts/excalifont.woff2",
+        href: "/fonts/geist-latin.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
@@ -177,11 +175,6 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function RootHtml({ children }: { children: ReactNode }) {
   const locale = useLocale();
-  const [isReady, setIsReady] = useState(false);
-
-  useEffect(() => {
-    setIsReady(true);
-  }, []);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -190,15 +183,8 @@ function RootHtml({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body suppressHydrationWarning>
-        {!isReady && (
-          <div className="fixed inset-0 z-9999 flex items-center justify-center bg-background">
-            <span className="font-heading text-2xl tracking-tight text-brand-pink">Niway</span>
-          </div>
-        )}
         <div className="min-h-svh">{children}</div>
-        <Toaster richColors />
         <TanStackRouterDevtools position="bottom-left" />
-        <ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
         <Scripts />
       </body>
     </html>

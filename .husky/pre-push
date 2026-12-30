@@ -2,29 +2,25 @@
 . "$(dirname "$0")/_/husky.sh"
 
 echo "🔍 Running oxlint on all files..."
-bunx oxlint
+bunx oxlint --deny-warnings
 
 if [ $? -ne 0 ]; then
-  echo "❌ oxlint found errors. Please fix them before pushing."
+  echo "❌ oxlint found warnings or errors. Please fix them before pushing."
   exit 1
 fi
 
-echo "✨ Formatting all tracked files with oxfmt..."
-# Format only tracked files (excludes untracked)
+echo "✨ Checking formatting of tracked files with oxfmt..."
 TRACKED_FILES=$(git ls-files | grep -E '\.(ts|tsx|js|jsx|json|jsonc|md|mdx)$')
 
 if [ -z "$TRACKED_FILES" ]; then
-  echo "ℹ️  No tracked files to format."
+  echo "ℹ️  No tracked files to check."
 else
-  echo "$TRACKED_FILES" | xargs bunx oxfmt --write
-  
+  echo "$TRACKED_FILES" | xargs bunx oxfmt --check
+
   if [ $? -ne 0 ]; then
-    echo "❌ oxfmt failed. Please check the errors."
+    echo "❌ Formatting check failed. Run 'bun run format:tracked' and commit the changes before pushing."
     exit 1
   fi
-  
-  # Stage any formatting changes
-  git add -u
 fi
 
-echo "✅ All tracked files formatted and linted successfully!"
+echo "✅ All tracked files passed lint and formatting checks!"
