@@ -9,7 +9,7 @@ const PNG_DATA_URL =
 const base = {
   email: "person@example.com",
   locale: "en" as const,
-  website: "",
+  niwayRef: "",
 };
 
 describe("submitLeadSchema", () => {

@@ -5,6 +5,8 @@ lastVerified: 2026-12-28
 paths:
   - apps/web/src/routes/index.tsx
   - apps/web/src/routes/__root.tsx
+  - apps/web/src/router.tsx
+  - apps/web/src/router.test.ts
   - apps/web/src/components/home
   - apps/web/src/components/contact-form.tsx
   - apps/web/src/components/logo.tsx
@@ -13,6 +15,7 @@ paths:
   - apps/web/src/lead.email.ts
   - apps/web/src/lead.schema.test.ts
   - apps/web/src/lead.functions.ts
+  - apps/web/wrangler.jsonc
   - apps/web/src/db/schema.ts
   - apps/web/src/features.ts
   - apps/web/src/index.css
@@ -42,10 +45,14 @@ instead.
 
 ## How it works
 
-- `routes/index.tsx` only composes sections and defines `head`, reading the locale
-  from its loader and the copy from the `meta` namespace.
-- The root route resolves the locale server-side, preloads `/fonts/excalifont.woff2`
-  with `crossOrigin="anonymous"`, and loads Geist / Geist Mono from Google Fonts.
+- `routes/index.tsx` only composes sections and defines `head`, reusing the locale
+  from the root route's loader via `parentMatchPromise` and reading the copy from the
+  `meta` namespace.
+- The root route resolves the locale server-side, mounts the document shell and
+  `I18nProvider` through `shellComponent` (so default error, not-found and pending
+  views stay inside `I18nProvider` even if a loader fails), preloads
+  `/fonts/excalifont.woff2` with `crossOrigin="anonymous"`, and loads Geist / Geist
+  Mono from Google Fonts.
 - `packages/web-ui/src/styles.css` holds the desk tokens (`#E6E6E6` background,
   `#1E1E1E` foreground, `#55555A` muted), the font stacks and the 400 heading weight.
 - `apps/web/src/index.css` defines the named paper, slab, dark-slab and tear styles,
@@ -87,17 +94,22 @@ instead.
   `lead.schema.ts` and the shared email check in `lead.email.ts`, which mirrors zod's
   `z.email()`. Errors render under their field with `role="alert"` and focus moves
   to the first invalid field. Submitting disables the button; success clears the
-  inputs and sketchpad, failure keeps the draft. The hidden `website` honeypot is
-  off-screen, `aria-hidden`, not tabbable and `autocomplete="off"`. Shared `Input` and
+  inputs and sketchpad, failure keeps the draft. The hidden `niwayRef` honeypot is
+  off-screen, `aria-hidden`, not tabbable and `autocomplete="off"` (named so browser
+  autofill does not populate it). Shared `Input` and
   `Textarea` are overridden locally to 42px/white with 16px text on mobile so iOS does
   not zoom on focus.
 - `lead.schema.ts` holds the zod schema used by the server and tests: trimmed email
   (max 200), optional trimmed idea (max 4000), optional PNG data URL sketch (max
   500,000 chars, real signature checked), locale, at least one of idea/sketch, and the
-  `website` honeypot.
-- `lead.functions.ts` checks the flag, returns success without storing or emailing when
-  the honeypot is filled, inserts explicit columns (`website` never reaches the table,
-  empty idea becomes null) and returns only the row id. The Resend request attaches
+  `niwayRef` honeypot.
+- `lead.functions.ts` checks the flag, enforces per-IP rate limiting via the
+  Cloudflare Workers `LEAD_RATE_LIMITER` binding (`wrangler.jsonc`, 5 requests per
+  60s per location, responding 429 with `Retry-After: 60` and logging without
+  personal data), logs a warning without personal data and returns success without
+  storing or emailing when the honeypot is filled, inserts explicit columns
+  (`niwayRef` never reaches the table, empty idea becomes null) and returns only the
+  row id. The Resend request attaches
   the sketch as `sketch.png` with the raw base64 payload (no `data:` prefix); email is
   best-effort, so a Resend failure still keeps the saved lead.
 - `db/schema.ts` defines `leads`: `id`, `email`, nullable `idea`, nullable text
@@ -114,11 +126,14 @@ instead.
   `bunx wrangler secret put RESEND_API_KEY` (or add them in the Cloudflare dashboard
   under the Worker's Settings → Variables and Secrets), and confirm the `leads@niway.dev`
   sender is verified in Resend. `release-web.yml` only builds and runs `wrangler deploy`;
-  it does not push secrets from GitHub, so the `production` environment only holds
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-- Add rate limiting or Cloudflare Turnstile to `submitLead`. The endpoint is public
-  and stores up to 500,000 characters of base64 PNG per submission and triggers an
-  email; the honeypot only catches naive bots.
+  it does not push Worker secrets from GitHub, so the `production` environment only holds
+  deployment and release credentials (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+  and `RELEASE_PLEASE_TOKEN`).
+- Basic rate limiting is wired in via the Cloudflare Workers `LEAD_RATE_LIMITER`
+  binding in `apps/web/wrangler.jsonc` (5 requests / 60s per client IP, no extra
+  account secrets). Add Cloudflare Turnstile if spam becomes an issue, since the
+  endpoint accepts up to 500,000 characters of base64 PNG per submission and triggers
+  an email.
 - Flip `features.contactForm` to `true`, rebuild and release. `submitLead` refuses
   writes while the flag is off.
 
@@ -132,8 +147,8 @@ instead.
 - **The lead form stays behind the `contactForm` flag; while it is off the contact
   sheet shows the email button and address.** Why: the Neon `leads` table and Resend
   key are not provisioned, and a dead form loses leads. _Rejected:_ shipping the form
-  live before the backend exists. _Reopen when:_ the table and secrets exist and
-  rate limiting or Turnstile is in place.
+  live before the backend exists. _Reopen when:_ the table and secrets exist (basic
+  Workers rate limiting is already in place; add Turnstile if spam warrants it).
 - **The lead form asks only for email, an idea and an optional sketch; `leads` drops
   name, company, type, timeline and budget.** Why: the design asks for these only, and
   the table was never created so there is nothing to migrate. _Rejected:_ keeping the
@@ -184,5 +199,5 @@ instead.
 - The browser must import only the `SubmitLeadInput` type from `lead.schema.ts`;
   importing a value from that module pulls zod into the client bundle.
 - The contact insert lists columns explicitly; `values(data)` would try to store the
-  `website` honeypot. The sketchpad canvas uses `touch-action: none` only on the
+  `niwayRef` honeypot. The sketchpad canvas uses `touch-action: none` only on the
   canvas, so the rest of the sheet scrolls normally.

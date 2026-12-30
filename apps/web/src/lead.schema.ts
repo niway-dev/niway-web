@@ -16,7 +16,7 @@ function buildSubmitLeadSchema() {
       idea: z.string().trim().max(4000).optional(),
       sketch: z.string().max(500_000).regex(SKETCH_DATA_URL).optional(),
       locale: z.enum(["en", "es"]),
-      website: z.string().max(200).optional(),
+      niwayRef: z.string().max(200).optional(),
     })
     .superRefine((data, ctx) => {
       const hasIdea = Boolean(data.idea);

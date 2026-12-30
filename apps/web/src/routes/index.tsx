@@ -10,10 +10,12 @@ import { HomeHero } from "../components/home/hero";
 import { LabSection } from "../components/home/lab";
 import { LayersSection } from "../components/home/layers";
 import { ProcessSection } from "../components/home/process";
-import { getInitialLocale } from "../i18n.functions";
 
 export const Route = createFileRoute("/")({
-  loader: async () => ({ locale: await getInitialLocale() }),
+  loader: async ({ parentMatchPromise }) => {
+    const parent = await parentMatchPromise;
+    return { locale: parent.loaderData?.locale ?? DEFAULT_LOCALE };
+  },
   head: ({ loaderData }) => {
     const locale = loaderData?.locale ?? DEFAULT_LOCALE;
     const meta = messages[locale].meta;

@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest, setResponseHeader, setResponseStatus } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";
 
 import { getDb } from "./db/client";
@@ -8,8 +9,17 @@ import { submitLeadSchema, type SubmitLeadInput } from "./lead.schema";
 
 const CONTACT_EMAIL = "contact@niway.dev";
 const SKETCH_PREFIX = "data:image/png;base64,";
+const RATE_LIMIT_PERIOD_SECONDS = 60;
 
 export type { SubmitLeadInput };
+
+function getRateLimitKey(request: Request): string {
+  const cfIp = request.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return `lead:${cfIp}`;
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (forwarded) return `lead:${forwarded}`;
+  return "lead:unknown";
+}
 
 /**
  * Persist a landing-page lead in Neon Postgres and notify contact@niway.dev via Resend.
@@ -26,8 +36,22 @@ export const submitLead = createServerFn({ method: "POST" })
       throw new Error("The contact form is currently disabled");
     }
 
-    // A filled honeypot is a bot: report success without storing or emailing.
-    if (data.website) {
+    if (env.LEAD_RATE_LIMITER) {
+      const { success } = await env.LEAD_RATE_LIMITER.limit({
+        key: getRateLimitKey(getRequest()),
+      });
+      if (!success) {
+        console.warn("[lead] rate limit exceeded");
+        setResponseStatus(429);
+        setResponseHeader("Retry-After", String(RATE_LIMIT_PERIOD_SECONDS));
+        throw new Error("Too many requests");
+      }
+    }
+
+    // A filled honeypot is a bot: log without personal data and report success
+    // without storing or emailing.
+    if (data.niwayRef) {
+      console.warn("[lead] honeypot triggered");
       return { id: null };
     }
 
