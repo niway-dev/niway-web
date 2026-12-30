@@ -20,8 +20,7 @@ The site runs at [http://localhost:3001](http://localhost:3001). No environment 
 ```
 niway-web/
 ├── apps/
-│   ├── web/              # Public website (React + TanStack Start on Cloudflare Workers)
-│   └── fumadocs/         # Documentation site (Next.js + Fumadocs)
+│   └── web/              # Public website (React + TanStack Start on Cloudflare Workers)
 ├── packages/
 │   ├── config/           # Shared TypeScript configuration
 │   ├── i18n/             # ES/EN messages and locale provider (use-intl)
@@ -135,7 +134,7 @@ reasoning behind Neon Postgres + Drizzle + Resend.
 
 ## 📚 Documentation
 
-`apps/fumadocs` is a separate Next.js + Fumadocs documentation site, and `docs/` holds feature notes.
+`docs/` holds feature notes (for example, `docs/features/home.md`).
 
 ## 🏗️ Tech Stack
 
@@ -144,7 +143,6 @@ reasoning behind Neon Postgres + Drizzle + Resend.
 - **use-intl** for the Spanish/English messages in `packages/i18n`
 - **Drizzle ORM** over **Neon Postgres** for contact-form leads
 - **Cloudflare Workers** via Wrangler
-- **Next.js** and **Fumadocs** for the documentation site
 - **Turborepo**, **TypeScript**, **Zod**, **oxlint**, **oxfmt**, and **Husky**
 
 ## 🙏 Credits
