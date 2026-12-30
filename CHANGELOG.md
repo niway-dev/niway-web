@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/niway-dev/niway-web/compare/v1.4.0...v1.5.0) (2026-12-30)
+
+
+### Features
+
+* **web:** security headers, self-hosted fonts, accessibility and SEO basics ([#25](https://github.com/niway-dev/niway-web/issues/25)) ([fe59355](https://github.com/niway-dev/niway-web/commit/fe593557cd2cd55f464bf64b94c9a668c4fb876e))
+
+
+### Bug Fixes
+
+* **web:** post-launch fixes for errors, form, accessibility and CI smoke test ([#26](https://github.com/niway-dev/niway-web/issues/26)) ([cb878e7](https://github.com/niway-dev/niway-web/commit/cb878e79e9e94d6eabe6df259245fd86439e59a6))
+
 ## [1.4.0](https://github.com/niway-dev/niway-web/compare/v1.3.0...v1.4.0) (2026-12-29)
 
 
