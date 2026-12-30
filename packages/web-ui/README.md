@@ -45,6 +45,8 @@ bunx shadcn@latest add button
 
 Components live in `src/components/` and are re-exported from `src/index.ts`. Keep only components used by apps in the monorepo.
 
+`styles.css` does not import `tw-animate-css` or `shadcn/tailwind.css`. If a new component uses their animations or variants (`animate-in`, `accordion-down`, `data-open:`, `data-checked:`), add the dependency and the import back; if it uses icons, add `lucide-react`.
+
 ## Usage
 
 ### Import Components
